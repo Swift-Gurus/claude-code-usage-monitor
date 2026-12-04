@@ -21,14 +21,14 @@ final class StatsCacheStore {
     }
 
     convenience init() {
-        self.init(reader: StatsCacheReader(), runner: ReloadTaskRunner())
+        self.init(reader: StatsCacheReaderFactory().makeReader(), runner: ReloadTaskRunner())
     }
 
     func reload(accounts: [Account]) {
-        let reader = reader
+        let cacheReader = reader
         runner.run { [weak self] in
             let loadedCaches = accounts.reduce(into: [UUID: StatsCache]()) { caches, account in
-                if let stats = reader.read(claudeDirectory: account.claudeDir) {
+                if let stats = cacheReader.read(claudeDirectory: account.claudeDir) {
                     caches[account.id] = stats
                 }
             }

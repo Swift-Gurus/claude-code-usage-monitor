@@ -24,7 +24,15 @@ struct PopoverAccountRateLimitData {
         accountsWithLiveRateLimits.first?.rateLimits
     }
 
-    var rateLimitEvent: RateLimitEvent? { rateLimitEvents[group.accountID] }
-    var periodStats: AccountPeriodStats? { byAccount[group.accountID] }
-    var statsCache: StatsCache? { statsCaches[group.accountID] }
+    var rateLimitEvent: RateLimitEvent? {
+        rateLimitEvents[group.accountID]
+    }
+
+    var periodStats: AccountPeriodStats? {
+        byAccount[group.accountID]
+    }
+
+    var statsCache: StatsCache? {
+        statsCaches[group.accountID]
+    }
 }

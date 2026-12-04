@@ -20,10 +20,14 @@ struct StatsPanelView: View {
 }
 
 #Preview {
+    let ideStats = MCPCallStats.ServerStats(
+        countsByTool: ["getDiagnostics": 2],
+        payloadBytesByTool: ["getDiagnostics": 400]
+    )
     StatsPanelView(stats: SessionStats(
         tools: ToolCallStats(countsByName: ["Bash": 3, "Read": 5]),
-        mcp: MCPCallStats(byServer: ["ide": MCPCallStats.ServerStats(countsByTool: ["getDiagnostics": 2], payloadBytesByTool: ["getDiagnostics": 400])]),
-        tokens: SessionTokenStats(inputTokens: 1000, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 9000)
+        mcp: MCPCallStats(byServer: ["ide": ideStats]),
+        tokens: SessionTokenStats(inputTokens: 1_000, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 9_000)
     ))
     .frame(width: 220, height: 320)
 }

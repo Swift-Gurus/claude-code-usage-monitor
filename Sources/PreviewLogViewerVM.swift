@@ -10,15 +10,24 @@ final class PreviewLogViewerVM: LogViewerState, LogViewerActions {
     var isLoading = false
     var taskList: [TaskListItem] = [
         TaskListItem(id: "1", content: "Investigate crash", status: "completed", activeForm: "Investigating crash"),
-        TaskListItem(id: "2", content: "Write fix", status: "in_progress", activeForm: "Writing fix"),
+        TaskListItem(id: "2", content: "Write fix", status: "in_progress", activeForm: "Writing fix")
     ]
-    var completedTaskCount: Int { taskList.filter { $0.status == "completed" }.count }
+    var completedTaskCount: Int {
+        taskList.filter { $0.status == "completed" }.count
+    }
+
     var toolResultLookup: [String: String] = [:]
     var pendingPrompt: LogToolCall?
-    var sessionStats: SessionStats = SessionStats()
-    var fileURL: URL { URL(fileURLWithPath: "/tmp/preview.jsonl") }
-    func roleLabel(_ msg: LogMessage) -> String { "Assistant" }
-    func loadMessages() async {}
-    func startViewLifecycle(bridge: TTYBridge?) async {}
-    func send(_ text: String, via bridge: TTYBridge?) {}
+    var sessionStats = SessionStats()
+    var fileURL: URL {
+        URL(fileURLWithPath: "/tmp/preview.jsonl")
+    }
+
+    func roleLabel(_: LogMessage) -> String {
+        "Assistant"
+    }
+
+    func loadMessages() {}
+    func startViewLifecycle(bridge _: TTYBridge?) {}
+    func send(_: String, via _: TTYBridge?) {}
 }

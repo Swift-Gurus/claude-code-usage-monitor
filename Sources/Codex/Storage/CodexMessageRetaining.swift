@@ -7,5 +7,6 @@ import Foundation
  */
 protocol CodexMessageRetaining: AnyObject {
     var parsedMessages: [LogMessage] { get }
+
     func appendMessage(_ message: LogMessage)
 }

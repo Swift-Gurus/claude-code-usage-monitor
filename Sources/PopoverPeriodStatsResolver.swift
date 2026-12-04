@@ -15,10 +15,17 @@ struct PopoverPeriodStatsResolver {
 
     private func periodStats(from source: PeriodStatsProviding, label: String) -> PeriodStats {
         switch label {
-        case "Today": return source.day
-        case "Week": return source.week
-        case "Month": return source.month
-        default: return source.day
+        case "Today":
+            source.day
+
+        case "Week":
+            source.week
+
+        case "Month":
+            source.month
+
+        default:
+            source.day
         }
     }
 }

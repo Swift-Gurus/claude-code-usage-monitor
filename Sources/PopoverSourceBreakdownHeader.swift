@@ -14,23 +14,24 @@ struct PopoverSourceBreakdownHeader: View {
         }
     }
 
-    @ViewBuilder
-    private var noModelBreakdownNoteIfNeeded: some View {
-        if source.byModel.isEmpty && source.total.cost > 0 {
+    @ViewBuilder private var noModelBreakdownNoteIfNeeded: some View {
+        if source.byModel.isEmpty, source.total.cost > 0 {
             noModelBreakdownText
         }
     }
 
     private var noModelBreakdownText: some View {
         Text("Model breakdown not available for older sessions")
-            .font(.caption2).foregroundStyle(.tertiary)
+            .font(.caption2)
+            .foregroundStyle(.tertiary)
             .padding(.leading, 20)
     }
 }
 
 #Preview {
     PopoverSourceBreakdownHeader(
-        name: "CLI", icon: "terminal",
+        name: "CLI",
+        icon: "terminal",
         source: SourceStats(total: SourceModelStats(cost: 12.3, linesAdded: 400, linesRemoved: 100))
     )
 }

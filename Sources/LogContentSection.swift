@@ -22,13 +22,13 @@ struct LogContentSection<Header: View, TaskPanel: View, MessageScroll: View, Inp
         }
     }
 
-    @ViewBuilder
-    private var headerIfShown: some View {
-        if showHeader { header() }
+    @ViewBuilder private var headerIfShown: some View {
+        if showHeader {
+            header()
+        }
     }
 
-    @ViewBuilder
-    private var taskPanelIfShown: some View {
+    @ViewBuilder private var taskPanelIfShown: some View {
         if showTaskPanel {
             taskPanel()
             Divider()
@@ -38,8 +38,11 @@ struct LogContentSection<Header: View, TaskPanel: View, MessageScroll: View, Inp
 
 #Preview {
     LogContentSection(
-        showHeader: true, header: { Text("Header") },
-        showTaskPanel: false, taskPanel: { EmptyView() },
-        messageScroll: { Text("Messages") }, inputFooter: { EmptyView() }
+        showHeader: true,
+        header: { Text("Header") },
+        showTaskPanel: false,
+        taskPanel: { EmptyView() },
+        messageScroll: { Text("Messages") },
+        inputFooter: { EmptyView() }
     )
 }

@@ -8,21 +8,21 @@ import SwiftUI
 struct DimmedOverlayModifier: ViewModifier {
     var opacity: Double = 0.3
 
+    private var backdrop: some View {
+        Color.black.opacity(opacity)
+            .ignoresSafeArea()
+    }
+
     func body(content: Content) -> some View {
         ZStack {
             backdrop
             content
         }
     }
-
-    private var backdrop: some View {
-        Color.black.opacity(opacity)
-            .ignoresSafeArea()
-    }
 }
 
 extension View {
-    func dimmedOverlay(opacity: Double = 0.3) -> some View {
+    func dimmedOverlay(opacity: Double) -> some View {
         modifier(DimmedOverlayModifier(opacity: opacity))
     }
 }

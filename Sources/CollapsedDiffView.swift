@@ -18,21 +18,22 @@ struct CollapsedDiffView: View {
         }
     }
 
-    @ViewBuilder
-    private var filePathIfPresent: some View {
+    @ViewBuilder private var filePathIfPresent: some View {
         if !filePath.isEmpty {
             FilePathLabel(filePath: filePath)
         }
     }
 
-    @ViewBuilder
-    private var oldTextIfPresent: some View {
-        if !oldText.isEmpty { ToolResultView(content: oldText) }
+    @ViewBuilder private var oldTextIfPresent: some View {
+        if !oldText.isEmpty {
+            ToolResultView(content: oldText)
+        }
     }
 
-    @ViewBuilder
-    private var newTextIfPresent: some View {
-        if !newText.isEmpty { ToolResultView(content: newText) }
+    @ViewBuilder private var newTextIfPresent: some View {
+        if !newText.isEmpty {
+            ToolResultView(content: newText)
+        }
     }
 }
 

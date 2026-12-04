@@ -18,7 +18,16 @@ struct HookBodyContent: View {
 
 #Preview {
     HookBodyContent(data: HookToolData(
-        hookEvent: "PostToolUse", hookName: "PostToolUse:Grep", command: "echo hi", toolUseID: "1",
-        durationMs: nil, errorMessage: nil, context: nil, stdout: "done", stderr: nil, exitCode: nil, status: .success
+        hookEvent: "PostToolUse",
+        hookName: "PostToolUse:Grep",
+        command: "echo hi",
+        toolUseID: "1",
+        durationMs: nil,
+        errorMessage: nil,
+        context: nil,
+        stdout: "done",
+        stderr: nil,
+        exitCode: nil,
+        status: .success
     ))
 }

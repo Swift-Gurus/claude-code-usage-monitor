@@ -10,8 +10,8 @@ struct CodexToolCallMessageRecorder: CodexToolCallMessageRecording {
     private let callCanonicalizer: CodexToolCallCanonicalizing
 
     init(
-        toolCallParser: CodexToolCallParsing = CodexToolCallParser(),
-        callCanonicalizer: CodexToolCallCanonicalizing = CodexToolCallCanonicalizer()
+        toolCallParser: CodexToolCallParsing,
+        callCanonicalizer: CodexToolCallCanonicalizing
     ) {
         self.toolCallParser = toolCallParser
         self.callCanonicalizer = callCanonicalizer
@@ -29,7 +29,9 @@ struct CodexToolCallMessageRecorder: CodexToolCallMessageRecording {
             from: parsedCalls,
             completions: state.mcpCompletions
         )
-        guard !toolCalls.isEmpty else { return }
+        guard !toolCalls.isEmpty else {
+            return
+        }
 
         state.toolCalls.recordMessageIndex(state.messages.parsedMessages.count, for: callID)
         state.messages.appendMessage(LogMessage(

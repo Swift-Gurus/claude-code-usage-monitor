@@ -10,11 +10,12 @@ struct PopoverPeriodRow: View {
         PopoverPeriodRowContent(label: label, stats: stats)
             .contentShape(Rectangle())
             .onTapGesture(perform: onTap)
+            .accessibilityAddTraits(.isButton)
     }
 }
 
 #Preview {
     Grid {
-        PopoverPeriodRow(label: "Today", stats: PeriodStats(cost: 4.5, linesAdded: 120, linesRemoved: 30), onTap: {})
+        PopoverPeriodRow(label: "Today", stats: PeriodStats(cost: 4.5, linesAdded: 120, linesRemoved: 30)) {}
     }
 }

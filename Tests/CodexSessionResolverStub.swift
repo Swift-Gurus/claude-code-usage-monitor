@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: CodexSessionResolverStub
@@ -9,7 +9,7 @@ import Foundation
 struct CodexSessionResolverStub: StatsSessionResolving {
     let url: URL
 
-    func resolveSessionFiles(sessionID: String, workingDir: String, projectsDir: URL) -> [URL] {
+    func resolveSessionFiles(sessionID _: String, workingDir _: String, projectsDir _: URL) -> [URL] {
         [url]
     }
 }

@@ -1,1 +1,6 @@
 parent_config: .swiftlint-base.yml
+
+excluded:
+  - .build
+  - .swiftpm
+  - ClaudeUsageBar.app

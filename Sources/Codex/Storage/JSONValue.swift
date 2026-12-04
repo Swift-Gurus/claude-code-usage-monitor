@@ -6,13 +6,13 @@ import Foundation
  solid-description: Represents recursively structured values decoded from JSON data.
  */
 enum JSONValue: Decodable {
-    case null
+    case array([Self])
     case boolean(Bool)
     case integer(Int)
+    case null
     case number(Double)
+    case object([String: Self])
     case string(String)
-    case array([JSONValue])
-    case object([String: JSONValue])
 
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -26,10 +26,10 @@ enum JSONValue: Decodable {
             self = .number(value)
         } else if let value = try? container.decode(String.self) {
             self = .string(value)
-        } else if let value = try? container.decode([JSONValue].self) {
+        } else if let value = try? container.decode([Self].self) {
             self = .array(value)
         } else {
-            self = .object(try container.decode([String: JSONValue].self))
+            self = try .object(container.decode([String: Self].self))
         }
     }
 }

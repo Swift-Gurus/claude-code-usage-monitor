@@ -10,15 +10,21 @@ struct StatsPageRoute<DS: StatsPageState & StatsPageActions>: View {
 
     var body: some View {
         StatsPageScreenView(
-            data: data, settings: settings, dataSource: dataSource,
-            period: period, onDismiss: navigation.dismissStatsPage
+            data: data,
+            settings: settings,
+            dataSource: dataSource,
+            period: period,
+            onDismiss: navigation.dismissStatsPage
         )
     }
 }
 
 #Preview {
     StatsPageRoute(
-        data: UsageData(), settings: AppSettings(), dataSource: PreviewStatsPageDataSource(),
-        period: .day, navigation: PopoverNavigationState()
+        data: UsageDataFactory().makeUsageData(),
+        settings: AppSettings(),
+        dataSource: PreviewStatsPageDataSource(),
+        period: .day,
+        navigation: PopoverNavigationState()
     )
 }

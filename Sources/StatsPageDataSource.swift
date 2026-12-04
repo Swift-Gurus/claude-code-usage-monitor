@@ -15,43 +15,37 @@ final class StatsPageDataSource: StatsPageState, StatsPageActions {
     private(set) var month = SessionStats()
 
     private let accounts: [Account]
-    private let fileResolver: StatsSessionFileResolving
-    private let fileAggregator: StatsFileAggregating
+    private let pipeline: StatsReloadPipeline
     private let boundariesProvider: PeriodBoundariesProviding
-    private let rollupProvider: StatsRollupProviding
-    private let runner = ReloadTaskRunner()
+    private let runner: ReloadTaskRunning
     private var lastLoadedAt: Date?
 
     init(
         accounts: [Account],
-        fileResolver: StatsSessionFileResolving = StatsSessionFileResolver(),
-        fileAggregator: StatsFileAggregating = StatsFileAggregator(),
-        boundariesProvider: PeriodBoundariesProviding = DefaultPeriodBoundariesProvider(),
-        rollupProvider: StatsRollupProviding = DefaultStatsRollupProvider()
+        pipeline: StatsReloadPipeline,
+        boundariesProvider: PeriodBoundariesProviding,
+        runner: ReloadTaskRunning
     ) {
         self.accounts = accounts
-        self.fileResolver = fileResolver
-        self.fileAggregator = fileAggregator
+        self.pipeline = pipeline
         self.boundariesProvider = boundariesProvider
-        self.rollupProvider = rollupProvider
+        self.runner = runner
     }
 
     func reload() {
-        guard !isLoading else { return }
+        guard !isLoading else {
+            return
+        }
         if let lastLoadedAt, Date().timeIntervalSince(lastLoadedAt) < 60 {
             return
         }
         isLoading = true
         let accountsSnapshot = accounts
-        let resolver = fileResolver
-        let aggregator = fileAggregator
-        let rollupProvider = rollupProvider
+        let loader = pipeline
         let boundaries = boundariesProvider.boundaries(now: Date())
 
         runner.run { [weak self] in
-            let files = await resolver.resolveFiles(accounts: accountsSnapshot, monthStart: boundaries.monthStart)
-            let statsByDay = await aggregator.aggregate(files: files)
-            let rollup = rollupProvider.rollup(statsByDay: statsByDay, boundaries: boundaries)
+            let rollup = await loader.load(accounts: accountsSnapshot, boundaries: boundaries)
             await self?.updateStats(day: rollup.day, week: rollup.week, month: rollup.month)
         }
     }

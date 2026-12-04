@@ -23,17 +23,21 @@ struct HookHeaderRow: View {
             .foregroundStyle(.orange)
     }
 
-    @ViewBuilder
-    private var statusBadgeIfPresent: some View {
+    @ViewBuilder private var statusBadgeIfPresent: some View {
         if let status = data.status, let label = status.badgeLabel {
             HookStatusBadge(label: label, color: status.badgeColor)
         }
     }
 
-    @ViewBuilder
-    private var exitCodeIfPresent: some View {
+    @ViewBuilder private var exitCodeIfPresent: some View {
         if let code = data.exitCode {
             exitCodeLabel(code)
+        }
+    }
+
+    @ViewBuilder private var durationIfPresent: some View {
+        if let ms = data.durationMs {
+            durationLabel(ms)
         }
     }
 
@@ -41,13 +45,6 @@ struct HookHeaderRow: View {
         Text("exit \(code)")
             .font(.system(size: 9, design: .monospaced))
             .foregroundStyle(code == 0 ? Color.secondary : Color.red)
-    }
-
-    @ViewBuilder
-    private var durationIfPresent: some View {
-        if let ms = data.durationMs {
-            durationLabel(ms)
-        }
     }
 
     private func durationLabel(_ ms: Int) -> some View {
@@ -59,7 +56,16 @@ struct HookHeaderRow: View {
 
 #Preview {
     HookHeaderRow(data: HookToolData(
-        hookEvent: "PostToolUse", hookName: "PostToolUse:Grep", command: "", toolUseID: "1",
-        durationMs: 120, errorMessage: nil, context: nil, stdout: nil, stderr: nil, exitCode: 0, status: .success
+        hookEvent: "PostToolUse",
+        hookName: "PostToolUse:Grep",
+        command: "",
+        toolUseID: "1",
+        durationMs: 120,
+        errorMessage: nil,
+        context: nil,
+        stdout: nil,
+        stderr: nil,
+        exitCode: 0,
+        status: .success
     ))
 }

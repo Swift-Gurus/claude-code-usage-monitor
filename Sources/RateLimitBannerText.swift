@@ -17,8 +17,7 @@ struct RateLimitBannerText: View {
         Text("Rate limit hit at \(hitTime)").font(.caption).fontWeight(.medium).foregroundStyle(rateLimitBannerColor(isRecent: isRecent))
     }
 
-    @ViewBuilder
-    private var resetTextIfNeeded: some View {
+    @ViewBuilder private var resetTextIfNeeded: some View {
         if let resetText {
             Text(resetText).font(.caption2).foregroundStyle(.secondary)
         }

@@ -12,8 +12,12 @@ struct DetailScreenView: View {
     var body: some View {
         PopoverScreenScroll(displayMode: settings.displayMode) {
             PopoverDetailView(
-                label: label, stats: statsResolver.stats(for: label), settings: settings,
-                filterAccountID: $filterAccountID, onBack: onBack, onViewStatsPage: onViewStatsPage
+                label: label,
+                stats: statsResolver.stats(for: label),
+                settings: settings,
+                filterAccountID: $filterAccountID,
+                onBack: onBack,
+                onViewStatsPage: onViewStatsPage
             )
         }
     }
@@ -21,7 +25,11 @@ struct DetailScreenView: View {
 
 #Preview {
     DetailScreenView(
-        label: "Today", statsResolver: PopoverPeriodStatsResolver(data: UsageData(), filterAccountID: nil),
-        settings: AppSettings(), filterAccountID: .constant(nil), onBack: {}, onViewStatsPage: {}
+        label: "Today",
+        statsResolver: PopoverPeriodStatsResolver(data: UsageDataFactory().makeUsageData(), filterAccountID: nil),
+        settings: AppSettings(),
+        filterAccountID: .constant(nil),
+        onBack: {},
+        onViewStatsPage: {}
     )
 }

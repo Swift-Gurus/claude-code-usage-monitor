@@ -1,9 +1,9 @@
 /// Which hook-shaped JSONL line kind a raw entry is, if any.
 enum HookLineKind {
-    case progress
-    case stopHookSummary
     case additionalContext
     case attachment(attType: String, att: [String: Any])
+    case progress
+    case stopHookSummary
 }
 
 /**

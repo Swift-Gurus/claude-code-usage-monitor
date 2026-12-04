@@ -27,6 +27,8 @@ struct ExpandableToolChip: View {
 #Preview {
     ExpandableToolChip(
         tc: LogToolCall(id: "1", name: "Bash", data: .bash(BashToolData(command: "ls -la", description: "", timeout: nil))),
-        resultContent: "file1\nfile2", expandTools: true, color: .orange
+        resultContent: "file1\nfile2",
+        expandTools: true,
+        color: .orange
     )
 }

@@ -10,19 +10,19 @@ struct JSONDictionaryDecoder: JSONDictionaryDecoding {
     private let valueConverter: JSONValueDictionaryConverting
 
     init(
-        dataDecoder: JSONDataDecoding = JSONDecoder(),
-        valueConverter: JSONValueDictionaryConverting = JSONValueDictionaryConverter()
+        dataDecoder: JSONDataDecoding,
+        valueConverter: JSONValueDictionaryConverting
     ) {
         self.dataDecoder = dataDecoder
         self.valueConverter = valueConverter
     }
 
-    func decode(_ rawValue: String?) -> [String: Any]? {
+    func decode(_ rawValue: String?) -> JSONObject? {
         guard let rawValue,
               let data = rawValue.data(using: .utf8),
               let values = try? dataDecoder.decode([String: JSONValue].self, from: data)
         else { return nil }
 
-        return valueConverter.dictionary(from: values)
+        return JSONObject(fields: valueConverter.dictionary(from: values))
     }
 }

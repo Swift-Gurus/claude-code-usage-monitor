@@ -11,7 +11,7 @@ struct TaskListReconstruction {
     let pendingPrompt: LogToolCall?
 
     init(messages: [LogMessage]) {
-        var tasks: [TaskListItem] = []
+        var items: [TaskListItem] = []
         var nextId = 1
         var lookup: [String: String] = [:]
         var resolvedIDs: Set<String> = []
@@ -23,18 +23,21 @@ struct TaskListReconstruction {
             }
             for tc in msg.toolCalls {
                 switch tc.data {
-                case .todoWrite(let d):
-                    tasks = d.todos.enumerated().map { idx, item in
+                case let .todoWrite(d):
+                    items = d.todos.enumerated().map { idx, item in
                         TaskListItem(id: "todo-\(idx)", content: item.content, status: item.status, activeForm: "")
                     }
-                case .taskCreate(let d):
+
+                case let .taskCreate(d):
                     let id = "\(nextId)"
                     nextId += 1
-                    tasks.append(TaskListItem(id: id, content: d.subject, status: "pending", activeForm: d.activeForm))
-                case .taskUpdate(let d):
-                    if let idx = tasks.firstIndex(where: { $0.id == d.taskId }), !d.status.isEmpty {
-                        tasks[idx].status = d.status
+                    items.append(TaskListItem(id: id, content: d.subject, status: "pending", activeForm: d.activeForm))
+
+                case let .taskUpdate(d):
+                    if let idx = items.firstIndex(where: { $0.id == d.taskId }), !d.status.isEmpty {
+                        items[idx].status = d.status
                     }
+
                 default:
                     break
                 }
@@ -49,8 +52,8 @@ struct TaskListReconstruction {
             }
         }
 
-        self.tasks = tasks
-        self.toolResultLookup = lookup
-        self.pendingPrompt = prompt
+        tasks = items
+        toolResultLookup = lookup
+        pendingPrompt = prompt
     }
 }

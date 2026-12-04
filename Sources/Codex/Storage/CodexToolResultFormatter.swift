@@ -10,24 +10,28 @@ struct CodexToolResultFormatter: CodexToolResultFormatting {
     private let metadataRenderer: MetadataTextRendering
 
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        metadataRenderer: MetadataTextRendering = MetadataTextRenderer()
+        textNormalizer: OptionalTextNormalizing,
+        metadataRenderer: MetadataTextRendering
     ) {
         self.textNormalizer = textNormalizer
         self.metadataRenderer = metadataRenderer
     }
 
-    func format(rawValue: String?, decodedObject: [String: Any]?) -> String? {
-        guard let rawValue = textNormalizer.normalize(rawValue) else { return nil }
-        guard let decodedObject else { return rawValue }
+    func format(rawValue: String?, decodedObject: JSONObject?) -> String? {
+        guard let normalizedRawValue = textNormalizer.normalize(rawValue) else {
+            return nil
+        }
+        guard let decodedObject else {
+            return normalizedRawValue
+        }
 
-        if let output = textNormalizer.normalize(decodedObject["output"] as? String) {
+        if let output = textNormalizer.normalize(decodedObject.fields["output"] as? String) {
             return output
         }
-        guard let metadata = metadataRenderer.render(decodedObject["metadata"] as? [String: Any]) else {
-            return rawValue
+        guard let metadata = metadataRenderer.render(decodedObject.object(forKey: "metadata")) else {
+            return normalizedRawValue
         }
-        if let output = decodedObject["output"] as? String, !output.isEmpty {
+        if let output = decodedObject.fields["output"] as? String, !output.isEmpty {
             return output + "\n\n" + metadata
         }
         return metadata

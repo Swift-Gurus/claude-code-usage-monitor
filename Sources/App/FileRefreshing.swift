@@ -6,7 +6,13 @@ protocol FileRefreshing {
 }
 
 struct DefaultFileRefresher: FileRefreshing {
+    private let commanderSupport: CommanderSupport
+
+    init(commanderSupport: CommanderSupport) {
+        self.commanderSupport = commanderSupport
+    }
+
     func refreshFiles(accounts: [Account]) {
-        CommanderSupport.refreshFiles(accounts: accounts)
+        commanderSupport.refreshFiles(accounts: accounts)
     }
 }

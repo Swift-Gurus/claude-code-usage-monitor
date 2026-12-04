@@ -13,17 +13,27 @@ struct LogViewerMessageScrollSubview: View {
 
     var body: some View {
         MessageScrollSection(
-            isLoading: isLoading, messages: messages, displayedMessages: displayedMessages,
-            roleLabel: roleLabel, expandThinking: expandThinking, expandTools: expandTools,
-            toolResultLookup: toolResultLookup, scrollHeight: scrollHeight
+            isLoading: isLoading,
+            messages: messages,
+            displayedMessages: displayedMessages,
+            roleLabel: roleLabel,
+            expandThinking: expandThinking,
+            expandTools: expandTools,
+            toolResultLookup: toolResultLookup,
+            scrollHeight: scrollHeight
         )
     }
 }
 
 #Preview {
     LogViewerMessageScrollSubview(
-        isLoading: false, messages: [], displayedMessages: [],
-        roleLabel: { _ in "Assistant" }, expandThinking: false, expandTools: false,
-        toolResultLookup: [:], scrollHeight: nil
+        isLoading: false,
+        messages: [],
+        displayedMessages: [],
+        roleLabel: { _ in "Assistant" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:],
+        scrollHeight: nil
     )
 }

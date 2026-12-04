@@ -17,6 +17,9 @@ struct PopoverProjectRow: View {
 #Preview {
     PopoverProjectRow(
         projectName: "my-app",
-        stats: ProjectStats(main: SourceModelStats(cost: 10, linesAdded: 200, linesRemoved: 50), subagents: SourceModelStats(cost: 2, linesAdded: 40, linesRemoved: 10))
+        stats: ProjectStats(
+            main: SourceModelStats(cost: 10, linesAdded: 200, linesRemoved: 50),
+            subagents: SourceModelStats(cost: 2, linesAdded: 40, linesRemoved: 10)
+        )
     )
 }

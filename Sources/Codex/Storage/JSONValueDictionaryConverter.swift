@@ -13,19 +13,25 @@ struct JSONValueDictionaryConverter: JSONValueDictionaryConverting {
     private func convert(_ value: JSONValue) -> Any? {
         switch value {
         case .null:
-            return nil
-        case .boolean(let value):
-            return value
-        case .integer(let value):
-            return value
-        case .number(let value):
-            return value
-        case .string(let value):
-            return value
-        case .array(let values):
-            return values.compactMap(convert)
-        case .object(let values):
-            return values.compactMapValues(convert)
+            nil
+
+        case let .boolean(value):
+            value
+
+        case let .integer(value):
+            value
+
+        case let .number(value):
+            value
+
+        case let .string(value):
+            value
+
+        case let .array(values):
+            values.compactMap(convert)
+
+        case let .object(values):
+            values.compactMapValues(convert)
         }
     }
 }

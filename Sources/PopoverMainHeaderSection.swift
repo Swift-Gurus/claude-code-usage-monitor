@@ -14,8 +14,7 @@ struct PopoverMainHeaderSection: View {
         }
     }
 
-    @ViewBuilder
-    private var filterIfNeeded: some View {
+    @ViewBuilder private var filterIfNeeded: some View {
         if accounts.count > 1 {
             PopoverAccountFilterDropdown(accounts: accounts, filterAccountID: $filterAccountID)
         }
@@ -23,5 +22,5 @@ struct PopoverMainHeaderSection: View {
 }
 
 #Preview {
-    PopoverMainHeaderSection(accounts: [.default], filterAccountID: .constant(nil), onOpenSettings: {})
+    PopoverMainHeaderSection(accounts: [.default], filterAccountID: .constant(nil)) {}
 }

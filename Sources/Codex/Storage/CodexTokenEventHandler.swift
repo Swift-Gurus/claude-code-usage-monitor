@@ -8,7 +8,7 @@ import Foundation
 struct CodexTokenEventHandler: CodexEventHandling {
     private let messageBuilder: CodexTokenUsageMessageBuilding
 
-    init(messageBuilder: CodexTokenUsageMessageBuilding = CodexTokenUsageMessageBuilder()) {
+    init(messageBuilder: CodexTokenUsageMessageBuilding) {
         self.messageBuilder = messageBuilder
     }
 

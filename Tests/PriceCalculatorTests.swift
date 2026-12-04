@@ -1,9 +1,8 @@
-import Testing
 @testable import ClaudeUsageBarLib
+import Testing
 
 @Suite("PriceCalculator")
 struct PriceCalculatorTests {
-
     @Test("Zero tokens produce zero cost")
     func zeroTokens() {
         let usage = TokenUsage(inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0)

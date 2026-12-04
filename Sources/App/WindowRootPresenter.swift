@@ -7,16 +7,18 @@ final class WindowRootPresenter<Content: View> {
     private var window: NSWindow?
     private let panelFactory: WindowPanelFactory
 
-    init(panelFactory: WindowPanelFactory = WindowPanelFactory()) {
+    init(panelFactory: WindowPanelFactory) {
         self.panelFactory = panelFactory
     }
 
-    func present(rootView: Content, anchor: NSStatusBarButton?) {
+    func present(rootView: Content, anchor _: NSStatusBarButton?) {
         window = panelFactory.makePanel(rootView: rootView)
     }
 
     func toggle(onWillShow: () -> Void) {
-        guard let window else { return }
+        guard let window else {
+            return
+        }
         if window.isVisible {
             window.orderOut(nil)
         } else {

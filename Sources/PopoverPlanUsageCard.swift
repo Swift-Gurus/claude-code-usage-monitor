@@ -26,7 +26,12 @@ struct PopoverPlanUsageCard: View {
 
 #Preview {
     PopoverPlanUsageCard(
-        displayName: "Personal", planLabel: "Max 20x", agentCount: 2,
-        freshRateLimitEvent: nil, liveRateLimits: nil, periodStats: AccountPeriodStats(), statsCache: nil
+        displayName: "Personal",
+        planLabel: "Max 20x",
+        agentCount: 2,
+        freshRateLimitEvent: nil,
+        liveRateLimits: nil,
+        periodStats: AccountPeriodStats(),
+        statsCache: nil
     )
 }

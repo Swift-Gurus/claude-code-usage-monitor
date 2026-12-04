@@ -15,9 +15,13 @@ struct PopoverAccountHeader: View {
     var body: some View {
         if showPlanCard {
             PopoverPlanUsageCard(
-                displayName: displayName, planLabel: group.accountType.label, agentCount: group.totalCount,
-                freshRateLimitEvent: freshRateLimitEvent, liveRateLimits: liveRateLimits,
-                periodStats: periodStats, statsCache: statsCache
+                displayName: displayName,
+                planLabel: group.accountType.label,
+                agentCount: group.totalCount,
+                freshRateLimitEvent: freshRateLimitEvent,
+                liveRateLimits: liveRateLimits,
+                periodStats: periodStats,
+                statsCache: statsCache
             )
         } else {
             PopoverSimpleAccountHeader(displayName: displayName, accountTypeLabel: group.accountType.label, totalCount: group.totalCount)
@@ -28,7 +32,11 @@ struct PopoverAccountHeader: View {
 #Preview {
     PopoverAccountHeader(
         group: PopoverAccountGroup(accountID: UUID(), accountName: "Personal", accountType: .maxPlan20, active: [], idle: []),
-        displayName: "Personal", showPlanCard: true, freshRateLimitEvent: nil, liveRateLimits: nil,
-        periodStats: nil, statsCache: nil
+        displayName: "Personal",
+        showPlanCard: true,
+        freshRateLimitEvent: nil,
+        liveRateLimits: nil,
+        periodStats: nil,
+        statsCache: nil
     )
 }

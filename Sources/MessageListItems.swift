@@ -15,8 +15,11 @@ struct MessageListItems: View {
     var body: some View {
         ForEach(displayedMessages) { msg in
             MessageBubbleView(
-                msg: msg, roleLabel: roleLabel(msg), expandThinking: expandThinking,
-                expandTools: expandTools, toolResultLookup: toolResultLookup
+                msg: msg,
+                roleLabel: roleLabel(msg),
+                expandThinking: expandThinking,
+                expandTools: expandTools,
+                toolResultLookup: toolResultLookup
             )
             .id(msg.id)
         }
@@ -25,7 +28,10 @@ struct MessageListItems: View {
 
 #Preview {
     MessageListItems(
-        displayedMessages: [], roleLabel: { _ in "" }, expandThinking: false,
-        expandTools: false, toolResultLookup: [:]
+        displayedMessages: [],
+        roleLabel: { _ in "" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:]
     )
 }

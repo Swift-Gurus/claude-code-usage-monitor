@@ -29,5 +29,5 @@ struct PopoverViewStatsPageButton: View {
 }
 
 #Preview {
-    PopoverViewStatsPageButton(action: {})
+    PopoverViewStatsPageButton {}
 }

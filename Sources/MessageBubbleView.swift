@@ -22,8 +22,7 @@ struct MessageBubbleView: View {
         }
     }
 
-    @ViewBuilder
-    private var content: some View {
+    @ViewBuilder private var content: some View {
         if msg.role == .user, let fullText = msg.textContent.first, fullText.count > 120 {
             LongUserMessageView(fullText: fullText, allTextContent: msg.textContent)
         } else {
@@ -35,11 +34,21 @@ struct MessageBubbleView: View {
 #Preview {
     MessageBubbleView(
         msg: LogMessage(
-            id: "1", role: .assistant, model: "claude-opus-4-6", timestamp: Date(), thinking: nil,
-            textContent: ["Hello, how can I help?"], toolCalls: [], toolResultIDs: [], toolResponses: [:],
+            id: "1",
+            role: .assistant,
+            model: "claude-opus-4-6",
+            timestamp: Date(),
+            thinking: nil,
+            textContent: ["Hello, how can I help?"],
+            toolCalls: [],
+            toolResultIDs: [],
+            toolResponses: [:],
             toolResultContents: [:]
         ),
-        roleLabel: "Opus 4.6", expandThinking: false, expandTools: false, toolResultLookup: [:]
+        roleLabel: "Opus 4.6",
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:]
     )
     .padding()
 }

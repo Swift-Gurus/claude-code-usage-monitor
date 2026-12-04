@@ -8,14 +8,14 @@ import Foundation
 struct CodexMCPSuccessFormatter: CodexMCPSuccessFormatting {
     private let textNormalizer: OptionalTextNormalizing
 
-    init(textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer()) {
+    init(textNormalizer: OptionalTextNormalizing) {
         self.textNormalizer = textNormalizer
     }
 
     func format(_ result: CodexMCPResult) -> [String] {
-        var parts = (result.content ?? []).compactMap(\.text).compactMap(textNormalizer.normalize)
-        if let isError = result.isError {
-            parts.append(isError ? "status: failed" : "status: completed")
+        var parts = result.content.compactMap(\.text).compactMap(textNormalizer.normalize)
+        if let status = result.isError.outcome.statusLine {
+            parts.append(status)
         }
         return parts
     }

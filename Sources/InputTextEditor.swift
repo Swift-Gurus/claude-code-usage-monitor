@@ -34,8 +34,7 @@ struct InputTextEditor: View {
             .padding(4)
     }
 
-    @ViewBuilder
-    private var placeholder: some View {
+    @ViewBuilder private var placeholder: some View {
         if inputText.isEmpty {
             placeholderText
         }

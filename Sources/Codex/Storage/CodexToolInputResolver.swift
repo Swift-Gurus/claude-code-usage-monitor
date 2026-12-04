@@ -10,8 +10,8 @@ struct CodexToolInputResolver: CodexToolInputResolving {
     private let contentNormalizer: CodexEventContentNormalizing
 
     init(
-        jsonDecoder: JSONDictionaryDecoding = JSONDictionaryDecoder(),
-        contentNormalizer: CodexEventContentNormalizing = CodexEventContentNormalizer()
+        jsonDecoder: JSONDictionaryDecoding,
+        contentNormalizer: CodexEventContentNormalizing
     ) {
         self.jsonDecoder = jsonDecoder
         self.contentNormalizer = contentNormalizer
@@ -19,7 +19,7 @@ struct CodexToolInputResolver: CodexToolInputResolving {
 
     func input(for payload: CodexRolloutPayload) -> [String: Any] {
         if let arguments = jsonDecoder.decode(payload.arguments) {
-            return arguments
+            return arguments.fields
         }
         if let rawInput = contentNormalizer.text(payload.input) {
             return ["input": rawInput]

@@ -8,12 +8,15 @@ import Foundation
 struct CodexLogParseStateBuilder: CodexLogParseStateBuilding {
     private let completionTrackerBuilder: CodexMCPCompletionTrackerBuilding
 
-    init(completionTrackerBuilder: CodexMCPCompletionTrackerBuilding = CodexMCPCompletionTrackerBuilder()) {
+    init(completionTrackerBuilder: CodexMCPCompletionTrackerBuilding) {
         self.completionTrackerBuilder = completionTrackerBuilder
     }
 
     func makeState(rollouts: [CodexTimestampedRollout]) -> CodexLogParseState {
         CodexLogParseState(
+            messages: CodexMessageStore(),
+            toolCalls: CodexToolCallMessageIndex(),
+            tokens: CodexTokenUsageState(),
             mcpCompletions: completionTrackerBuilder.makeTracker(rollouts: rollouts)
         )
     }

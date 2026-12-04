@@ -10,19 +10,25 @@ struct JSONValueTextRenderer: JSONValueTextRendering {
         switch value {
         case .null:
             return "null"
-        case .boolean(let value):
+
+        case let .boolean(value):
             return value ? "true" : "false"
-        case .integer(let value):
+
+        case let .integer(value):
             return String(value)
-        case .number(let value):
+
+        case let .number(value):
             return String(value)
-        case .string(let value):
+
+        case let .string(value):
             return String(reflecting: value)
-        case .array(let values):
+
+        case let .array(values):
             return "[" + values.map(render).joined(separator: ", ") + "]"
-        case .object(let values):
-            let fields = values.sorted { $0.key < $1.key }.map {
-                String(reflecting: $0.key) + ": " + render($0.value)
+
+        case let .object(values):
+            let fields = values.sorted { $0.key < $1.key }.map { key, value in
+                String(reflecting: key) + ": " + render(value)
             }
             return "{" + fields.joined(separator: ", ") + "}"
         }

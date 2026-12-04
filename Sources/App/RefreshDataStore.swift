@@ -8,7 +8,7 @@ final class RefreshDataStore {
     let agentTracker: AgentTracker
     private let fileRefresher: FileRefreshing
 
-    init(usageData: UsageData, agentTracker: AgentTracker, fileRefresher: FileRefreshing = DefaultFileRefresher()) {
+    init(usageData: UsageData, agentTracker: AgentTracker, fileRefresher: FileRefreshing) {
         self.usageData = usageData
         self.agentTracker = agentTracker
         self.fileRefresher = fileRefresher

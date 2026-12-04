@@ -14,22 +14,19 @@ struct HookOutputSection: View {
         contextIfPresent
     }
 
-    @ViewBuilder
-    private var stdoutIfPresent: some View {
+    @ViewBuilder private var stdoutIfPresent: some View {
         if let out = data.stdout, !out.isEmpty {
             ToolResultView(content: out)
         }
     }
 
-    @ViewBuilder
-    private var stderrIfPresent: some View {
+    @ViewBuilder private var stderrIfPresent: some View {
         if let errOut = data.stderr, !errOut.isEmpty {
             MonoTextView(text: errOut, color: .red.opacity(0.85), boxed: false)
         }
     }
 
-    @ViewBuilder
-    private var contextIfPresent: some View {
+    @ViewBuilder private var contextIfPresent: some View {
         if let ctx = data.context, !ctx.isEmpty {
             ToolResultView(content: ctx)
         }
@@ -38,7 +35,16 @@ struct HookOutputSection: View {
 
 #Preview {
     HookOutputSection(data: HookToolData(
-        hookEvent: "PostToolUse", hookName: "Grep", command: "", toolUseID: "1",
-        durationMs: nil, errorMessage: nil, context: nil, stdout: "done", stderr: nil, exitCode: nil, status: nil
+        hookEvent: "PostToolUse",
+        hookName: "Grep",
+        command: "",
+        toolUseID: "1",
+        durationMs: nil,
+        errorMessage: nil,
+        context: nil,
+        stdout: "done",
+        stderr: nil,
+        exitCode: nil,
+        status: nil
     ))
 }

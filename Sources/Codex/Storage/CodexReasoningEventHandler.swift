@@ -10,16 +10,15 @@ struct CodexReasoningEventHandler: CodexEventHandling {
     private let duplicateChecker: CodexReasoningDuplicateChecking
 
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        duplicateChecker: CodexReasoningDuplicateChecking = CodexReasoningDuplicateChecker()
+        textNormalizer: OptionalTextNormalizing,
+        duplicateChecker: CodexReasoningDuplicateChecking
     ) {
         self.textNormalizer = textNormalizer
         self.duplicateChecker = duplicateChecker
     }
 
     func handle(_ rollout: CodexTimestampedRollout, state: CodexLogParseState) {
-        guard let text = textNormalizer.normalize(rollout.payload.text) else { return }
-        guard !duplicateChecker.isDuplicate(
+        guard let text = textNormalizer.normalize(rollout.payload.text), !duplicateChecker.isDuplicate(
             text: text,
             timestamp: rollout.timestamp,
             messages: state.messages.parsedMessages

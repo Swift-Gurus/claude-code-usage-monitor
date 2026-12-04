@@ -9,14 +9,14 @@ struct ShimmerModifier: ViewModifier {
             .overlay(
                 Group {
                     if isActive {
-                        GeometryReader { geo in
+                        GeometryReader { _ in
                             LinearGradient(
                                 stops: [
                                     .init(color: .clear, location: 0),
                                     .init(color: Color(NSColor.windowBackgroundColor).opacity(0.5), location: 0.4),
                                     .init(color: Color(NSColor.windowBackgroundColor).opacity(0.7), location: 0.5),
                                     .init(color: Color(NSColor.windowBackgroundColor).opacity(0.5), location: 0.6),
-                                    .init(color: .clear, location: 1),
+                                    .init(color: .clear, location: 1)
                                 ],
                                 startPoint: .init(x: phase, y: 0),
                                 endPoint: .init(x: phase + 1, y: 0)

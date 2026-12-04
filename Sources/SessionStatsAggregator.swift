@@ -1,26 +1,5 @@
 import Foundation
 
-/// Formats a date into a `yyyy-MM-dd` day key, injectable so `SessionStatsAggregator`
-/// isn't hardwired to a concrete `DateFormatter`.
-public protocol DayFormatting {
-    func dayString(from date: Date) -> String
-}
-
-/// `DateFormatter`-backed `DayFormatting`, matching the `yyyy-MM-dd` convention used
-/// elsewhere in the app (e.g. `AgentTracker`, `UsageEntryCollector`).
-public struct DayFormatter: DayFormatting {
-    private let formatter: DateFormatter
-
-    public init() {
-        formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-    }
-
-    public func dayString(from date: Date) -> String {
-        formatter.string(from: date)
-    }
-}
-
 /// Builds `SessionStats` from parsed log messages. Tool calls are attributed by
 /// scanning `toolCalls` directly; hook-synthesized chips are excluded and MCP calls
 /// are split out from built-in tool counts. Token totals rely on `LogMessage.usage`
@@ -28,10 +7,12 @@ public struct DayFormatter: DayFormatting {
 public struct SessionStatsAggregator {
     private let messages: [LogMessage]
     private let dayFormatter: DayFormatting
+    private let recorder: SessionMessageStatsRecorder
 
-    public init(messages: [LogMessage], dayFormatter: DayFormatting = DayFormatter()) {
+    init(messages: [LogMessage], dayFormatter: DayFormatting, recorder: SessionMessageStatsRecorder) {
         self.messages = messages
         self.dayFormatter = dayFormatter
+        self.recorder = recorder
     }
 
     /// Whole-file totals, used by the log-viewer inline panel. Delegates to
@@ -54,7 +35,7 @@ public struct SessionStatsAggregator {
             if let timestamp = message.timestamp {
                 currentDay = dayFormatter.dayString(from: timestamp)
             }
-            accumulate(message, resultContentByToolUseID: resultContentByToolUseID, into: &byDay[currentDay, default: SessionStats()])
+            recorder.record(message, resultContentByToolUseID: resultContentByToolUseID, into: &byDay[currentDay, default: SessionStats()])
         }
         return byDay
     }
@@ -69,28 +50,5 @@ public struct SessionStatsAggregator {
             }
         }
         return lookup
-    }
-
-    private func accumulate(_ message: LogMessage, resultContentByToolUseID: [String: String], into stats: inout SessionStats) {
-        for toolCall in message.toolCalls {
-            switch toolCall.data {
-            case .hook:
-                continue
-            case .mcp(let data):
-                recordMCPCall(data, toolUseID: toolCall.id, resultContentByToolUseID: resultContentByToolUseID, into: &stats.mcp)
-            default:
-                stats.tools.countsByName[toolCall.name, default: 0] += 1
-            }
-        }
-        if let usage = message.usage {
-            stats.tokens.add(usage)
-        }
-    }
-
-    private func recordMCPCall(_ data: MCPToolData, toolUseID: String, resultContentByToolUseID: [String: String], into mcp: inout MCPCallStats) {
-        mcp.byServer[data.serverName, default: MCPCallStats.ServerStats()].countsByTool[data.toolName, default: 0] += 1
-        if let content = resultContentByToolUseID[toolUseID] {
-            mcp.byServer[data.serverName, default: MCPCallStats.ServerStats()].payloadBytesByTool[data.toolName, default: 0] += content.utf8.count
-        }
     }
 }

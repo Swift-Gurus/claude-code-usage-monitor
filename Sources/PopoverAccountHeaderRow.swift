@@ -32,8 +32,7 @@ struct PopoverAccountHeaderRow: View {
         Text(displayName).font(.subheadline).fontWeight(.medium)
     }
 
-    @ViewBuilder
-    private var countTextIfNeeded: some View {
+    @ViewBuilder private var countTextIfNeeded: some View {
         if trailingCount > 0 {
             countText
         }

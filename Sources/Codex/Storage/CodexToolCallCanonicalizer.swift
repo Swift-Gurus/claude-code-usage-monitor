@@ -11,7 +11,9 @@ struct CodexToolCallCanonicalizer: CodexToolCallCanonicalizing {
         completions: CodexMCPCompletionTracking
     ) -> [LogToolCall] {
         calls.filter { call in
-            guard call.name.hasPrefix("mcp__") else { return true }
+            guard call.name.hasPrefix("mcp__") else {
+                return true
+            }
             return !completions.consumeReservation(for: call.name)
         }
     }

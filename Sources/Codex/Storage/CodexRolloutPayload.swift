@@ -17,8 +17,8 @@ struct CodexRolloutPayload: Decodable {
     let status: String?
     let info: CodexTokenInfo?
     let rateLimits: CodexRateLimitInfo?
-    let content: [CodexMessageContent]?
-    let summary: [CodexMessageContent]?
+    let content: DefaultingList<CodexMessageContent>
+    let summary: DefaultingList<CodexMessageContent>
     let text: String?
     let message: String?
     let name: String?
@@ -30,39 +30,8 @@ struct CodexRolloutPayload: Decodable {
     let stdout: String?
     let stderr: String?
     let aggregatedOutput: String?
-    let success: Bool?
+    let success: CodexOutcome
     let invocation: CodexMCPInvocation?
     let duration: CodexEventDuration?
     let result: CodexMCPResultEnvelope?
-
-    private enum CodingKeys: String, CodingKey {
-        case source
-        case cwd
-        case model
-        case title
-        case timestamp
-        case type
-        case role
-        case phase
-        case status
-        case info
-        case rateLimits = "rate_limits"
-        case content
-        case summary
-        case text
-        case message
-        case name
-        case namespace
-        case arguments
-        case input
-        case callID = "call_id"
-        case output
-        case stdout
-        case stderr
-        case aggregatedOutput = "aggregated_output"
-        case success
-        case invocation
-        case duration
-        case result
-    }
 }

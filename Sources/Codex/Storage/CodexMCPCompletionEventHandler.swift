@@ -8,12 +8,14 @@ import Foundation
 struct CodexMCPCompletionEventHandler: CodexEventHandling {
     private let messageBuilder: CodexMCPCompletionMessageBuilding
 
-    init(messageBuilder: CodexMCPCompletionMessageBuilding = CodexMCPCompletionMessageBuilder()) {
+    init(messageBuilder: CodexMCPCompletionMessageBuilding) {
         self.messageBuilder = messageBuilder
     }
 
     func handle(_ rollout: CodexTimestampedRollout, state: CodexLogParseState) {
-        guard let message = messageBuilder.message(from: rollout) else { return }
+        guard let message = messageBuilder.message(from: rollout) else {
+            return
+        }
         state.messages.appendMessage(message)
     }
 }

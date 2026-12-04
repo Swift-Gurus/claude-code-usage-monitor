@@ -4,7 +4,8 @@ import SwiftUI
  solid-name: SkillToolExpandedContent
  solid-category: view-component
  solid-stack: [swiftui]
- solid-description: Renders the expanded detail panel for a skill tool call. Displays the skill name, arguments, and status in a compact collapsible layout. Used inside the tool call chip expansion area in LogViewerView.
+ solid-description: Renders the expanded detail panel for a skill tool call. Displays the skill name, arguments, and status in a compact collapsible
+    layout. Used inside the tool call chip expansion area in LogViewerView.
  */
 struct SkillToolExpandedContent: View {
     let data: SkillToolData
@@ -33,22 +34,27 @@ struct SkillToolExpandedContent: View {
         }
     }
 
-    private var argumentsText: some View {
-        Group {
-            if !data.arguments.isEmpty {
-                Text(data.arguments)
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(.secondary)
-            }
+    @ViewBuilder private var argumentsText: some View {
+        if !data.arguments.isEmpty {
+            Text(data.arguments)
+                .font(.system(size: 10, design: .monospaced))
+                .foregroundStyle(.secondary)
         }
     }
 
     private var statusColor: Color {
         switch data.status.lowercased() {
-        case "success", "completed": return .green
-        case "error", "failed": return .red
-        case "running", "in_progress": return .orange
-        default: return .secondary
+        case "success", "completed":
+            .green
+
+        case "error", "failed":
+            .red
+
+        case "running", "in_progress":
+            .orange
+
+        default:
+            .secondary
         }
     }
 }

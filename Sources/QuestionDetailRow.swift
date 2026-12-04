@@ -16,8 +16,7 @@ struct QuestionDetailRow: View {
         }
     }
 
-    @ViewBuilder
-    private var headerIfPresent: some View {
+    @ViewBuilder private var headerIfPresent: some View {
         if !question.header.isEmpty {
             headerText
         }
@@ -40,7 +39,9 @@ struct QuestionDetailRow: View {
 
 #Preview {
     QuestionDetailRow(question: ToolQuestion(
-        question: "Pick one", header: "Choice",
-        options: [ToolQuestionOption(label: "A", description: "First")], multiSelect: false
+        question: "Pick one",
+        header: "Choice",
+        options: [ToolQuestionOption(label: "A", description: "First")],
+        multiSelect: false
     ))
 }

@@ -18,8 +18,7 @@ struct StickyHeaderContainer<Header: View, LogContent: View, TaskPanel: View>: V
         }
     }
 
-    @ViewBuilder
-    private var content: some View {
+    @ViewBuilder private var content: some View {
         if showTaskPanel {
             SideBySideTaskPanelLayout(logContent: logContent, taskPanel: taskPanel)
         } else {

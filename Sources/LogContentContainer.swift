@@ -27,20 +27,31 @@ struct LogContentContainer<Header: View, TaskPanel: View, MessageScroll: View, I
 
     private var composedView: some View {
         LogContentComposedView(
-            showHeader: showHeader, header: header,
-            showTaskPanel: showTaskPanel, taskPanel: taskPanel,
-            messageScroll: messageScroll, inputFooter: inputFooter,
-            pendingPrompt: pendingPrompt, bridge: bridge, canSendInput: canSendInput
+            showHeader: showHeader,
+            header: header,
+            showTaskPanel: showTaskPanel,
+            taskPanel: taskPanel,
+            messageScroll: messageScroll,
+            inputFooter: inputFooter,
+            pendingPrompt: pendingPrompt,
+            bridge: bridge,
+            canSendInput: canSendInput
         )
     }
 }
 
 #Preview("No pending prompt") {
     LogContentContainer(
-        showHeader: true, header: { Text("Header") },
-        showTaskPanel: false, taskPanel: { EmptyView() },
-        messageScroll: { Text("Messages") }, inputFooter: { EmptyView() },
-        pendingPrompt: nil, bridge: nil, canSendInput: false,
-        onAppearLifecycle: {}, onDisappearLifecycle: {}
+        showHeader: true,
+        header: { Text("Header") },
+        showTaskPanel: false,
+        taskPanel: { EmptyView() },
+        messageScroll: { Text("Messages") },
+        inputFooter: { EmptyView() },
+        pendingPrompt: nil,
+        bridge: nil,
+        canSendInput: false,
+        onAppearLifecycle: {},
+        onDisappearLifecycle: {}
     )
 }

@@ -15,7 +15,9 @@ struct StatsPageScreenView<DS: StatsPageState & StatsPageActions>: View {
 
 #Preview {
     StatsPageScreenView(
-        data: UsageData(), settings: AppSettings(), dataSource: PreviewStatsPageDataSource(),
-        period: .day, onDismiss: {}
-    )
+        data: UsageDataFactory().makeUsageData(),
+        settings: AppSettings(),
+        dataSource: PreviewStatsPageDataSource(),
+        period: .day
+    ) {}
 }

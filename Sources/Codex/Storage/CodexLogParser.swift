@@ -12,10 +12,10 @@ struct CodexLogParser: LogMessageParsing {
     private let stateBuilder: CodexLogParseStateBuilding
 
     init(
-        rolloutReader: CodexTimestampedRolloutReading = CodexRolloutReader(),
-        responseItemParser: CodexResponseItemParsing = CodexResponseItemParser(),
-        eventParser: CodexEventParsing = CodexEventParser(),
-        stateBuilder: CodexLogParseStateBuilding = CodexLogParseStateBuilder()
+        rolloutReader: CodexTimestampedRolloutReading,
+        responseItemParser: CodexResponseItemParsing,
+        eventParser: CodexEventParsing,
+        stateBuilder: CodexLogParseStateBuilding
     ) {
         self.rolloutReader = rolloutReader
         self.responseItemParser = responseItemParser
@@ -30,8 +30,10 @@ struct CodexLogParser: LogMessageParsing {
             switch rollout.type {
             case "response_item":
                 responseItemParser.parse(rollout, state: state)
+
             case "event_msg":
                 eventParser.parse(rollout, state: state)
+
             default:
                 continue
             }

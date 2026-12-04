@@ -12,10 +12,10 @@ struct CodexMCPCompletionMessageBuilder: CodexMCPCompletionMessageBuilding {
     private let resultFormatter: CodexMCPResultFormatting
 
     init(
-        toolNameResolver: CodexMCPToolNameResolving = CodexMCPToolNameResolver(),
-        valueConverter: JSONValueDictionaryConverting = JSONValueDictionaryConverter(),
-        toolDataParser: ToolDataParsing = ToolDataParser(),
-        resultFormatter: CodexMCPResultFormatting = CodexMCPResultFormatter()
+        toolNameResolver: CodexMCPToolNameResolving,
+        valueConverter: JSONValueDictionaryConverting,
+        toolDataParser: ToolDataParsing,
+        resultFormatter: CodexMCPResultFormatting
     ) {
         self.toolNameResolver = toolNameResolver
         self.valueConverter = valueConverter
@@ -24,14 +24,15 @@ struct CodexMCPCompletionMessageBuilder: CodexMCPCompletionMessageBuilding {
     }
 
     func message(from rollout: CodexTimestampedRollout) -> LogMessage? {
-        guard let invocation = rollout.payload.invocation else { return nil }
+        guard let invocation = rollout.payload.invocation else {
+            return nil
+        }
         let callID = rollout.payload.callID ?? "codex-mcp-call-\(rollout.offset)"
         let name = toolNameResolver.name(for: invocation)
-        let input: [String: Any]
-        if case .object(let values) = invocation.arguments {
-            input = valueConverter.dictionary(from: values)
+        let input: [String: Any] = if case let .object(values) = invocation.arguments {
+            valueConverter.dictionary(from: values)
         } else {
-            input = [:]
+            [:]
         }
         let resultContent = resultFormatter.format(payload: rollout.payload)
 
@@ -42,11 +43,13 @@ struct CodexMCPCompletionMessageBuilder: CodexMCPCompletionMessageBuilding {
             timestamp: rollout.timestamp,
             thinking: nil,
             textContent: [],
-            toolCalls: [LogToolCall(
-                id: callID,
-                name: name,
-                data: toolDataParser.parseToolData(name: name, input: input)
-            )],
+            toolCalls: [
+                LogToolCall(
+                    id: callID,
+                    name: name,
+                    data: toolDataParser.parseToolData(name: name, input: input)
+                )
+            ],
             toolResultIDs: [],
             toolResponses: [:],
             toolResultContents: resultContent.map { [callID: $0] } ?? [:]

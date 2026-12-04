@@ -21,10 +21,10 @@ protocol ReloadTaskRunning: Sendable {
 final class ReloadTaskRunner: ReloadTaskRunning {
     private var task: Task<Void, Never>?
 
-    deinit { task?.cancel() }
-
     func run(_ work: @escaping @Sendable () async -> Void) {
         task?.cancel()
         task = Task.detached(priority: .utility) { await work() }
     }
+
+    deinit { task?.cancel() }
 }

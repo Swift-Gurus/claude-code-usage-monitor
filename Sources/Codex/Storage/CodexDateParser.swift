@@ -5,10 +5,10 @@ struct CodexDateParser {
     private let fallbackFormatter: ISO8601DateFormatter
 
     init() {
-        let preciseFormatter = ISO8601DateFormatter()
-        preciseFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        self.preciseFormatter = preciseFormatter
-        self.fallbackFormatter = ISO8601DateFormatter()
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        preciseFormatter = formatter
+        fallbackFormatter = ISO8601DateFormatter()
     }
 
     func parse(_ raw: String) -> Date? {

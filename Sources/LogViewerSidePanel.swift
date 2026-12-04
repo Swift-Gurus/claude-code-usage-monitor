@@ -26,25 +26,27 @@ struct LogViewerSidePanel: View {
         }
     }
 
-    private var showTaskArea: Bool { showTaskPanel && !taskList.isEmpty }
-    private var showStatsArea: Bool { showStatsPanel && hasStats }
+    private var showTaskArea: Bool {
+        showTaskPanel && !taskList.isEmpty
+    }
 
-    @ViewBuilder
-    private var taskPanelIfShown: some View {
+    private var showStatsArea: Bool {
+        showStatsPanel && hasStats
+    }
+
+    @ViewBuilder private var taskPanelIfShown: some View {
         if showTaskArea {
             LogViewerTaskPanelSubview(tasks: taskList, completedCount: completedTaskCount)
         }
     }
 
-    @ViewBuilder
-    private var dividerIfBothShown: some View {
-        if showTaskArea && showStatsArea {
+    @ViewBuilder private var dividerIfBothShown: some View {
+        if showTaskArea, showStatsArea {
             Divider()
         }
     }
 
-    @ViewBuilder
-    private var statsPanelIfShown: some View {
+    @ViewBuilder private var statsPanelIfShown: some View {
         if showStatsArea {
             StatsPanelView(stats: sessionStats)
         }

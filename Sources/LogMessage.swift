@@ -19,5 +19,5 @@ public struct LogMessage: Identifiable {
     /// Tool result text content keyed by tool_use_id (user messages only).
     public let toolResultContents: [String: String]
     /// Token usage for this assistant turn, deduped by message id (nil for non-assistant roles).
-    public var usage: TokenUsage? = nil
+    public var usage: TokenUsage?
 }

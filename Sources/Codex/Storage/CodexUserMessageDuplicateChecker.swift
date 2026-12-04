@@ -8,17 +8,19 @@ import Foundation
 struct CodexUserMessageDuplicateChecker: CodexUserMessageDuplicateChecking {
     private let textNormalizer: OptionalTextNormalizing
 
-    init(textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer()) {
+    init(textNormalizer: OptionalTextNormalizing) {
         self.textNormalizer = textNormalizer
     }
 
     func isDuplicate(text: String, timestamp: Date?, messages: [LogMessage]) -> Bool {
-        guard let timestamp, let normalizedText = textNormalizer.normalize(text) else { return false }
-        return messages.contains {
-            $0.role == .user
-                && $0.timestamp == timestamp
-                && $0.textContent.contains {
-                    textNormalizer.normalize($0) == normalizedText
+        guard let timestamp, let normalizedText = textNormalizer.normalize(text) else {
+            return false
+        }
+        return messages.contains { message in
+            message.role == .user
+                && message.timestamp == timestamp
+                && message.textContent.contains { content in
+                    textNormalizer.normalize(content) == normalizedText
                 }
         }
     }

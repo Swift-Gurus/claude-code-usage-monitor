@@ -11,9 +11,9 @@ struct CodexTokenUsageMessageBuilder: CodexTokenUsageMessageBuilding {
     private let includesMessages: Bool
 
     init(
-        usageCalculator: CodexTokenUsageCalculating = CodexTokenUsageCalculator(),
-        presenceChecker: TokenUsagePresenceChecking = TokenUsagePresenceChecker(),
-        includesMessages: Bool = true
+        usageCalculator: CodexTokenUsageCalculating,
+        presenceChecker: TokenUsagePresenceChecking,
+        includesMessages: Bool
     ) {
         self.usageCalculator = usageCalculator
         self.presenceChecker = presenceChecker
@@ -26,11 +26,15 @@ struct CodexTokenUsageMessageBuilder: CodexTokenUsageMessageBuilding {
         timestamp: Date?,
         cumulativeUsage: inout CodexTotalTokenUsage?
     ) -> LogMessage? {
-        guard includesMessages, let totalUsage = payload.info?.totalTokenUsage else { return nil }
+        guard includesMessages, let totalUsage = payload.info?.totalTokenUsage else {
+            return nil
+        }
 
         let usage = usageCalculator.delta(current: totalUsage, previous: cumulativeUsage)
         cumulativeUsage = usageCalculator.highWatermark(current: totalUsage, previous: cumulativeUsage)
-        guard presenceChecker.hasUsage(usage) else { return nil }
+        guard presenceChecker.hasUsage(usage) else {
+            return nil
+        }
 
         var message = LogMessage(
             id: "codex-usage-\(offset)",

@@ -19,15 +19,13 @@ struct TaskCreateDetailView: View {
         .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 4))
     }
 
-    @ViewBuilder
-    private var descriptionIfPresent: some View {
+    @ViewBuilder private var descriptionIfPresent: some View {
         if !data.description.isEmpty {
             Text(data.description).font(.system(size: 10)).foregroundStyle(.secondary)
         }
     }
 
-    @ViewBuilder
-    private var activeFormIfPresent: some View {
+    @ViewBuilder private var activeFormIfPresent: some View {
         if !data.activeForm.isEmpty {
             Text(data.activeForm).font(.system(size: 9, design: .monospaced)).foregroundStyle(.tertiary)
         }

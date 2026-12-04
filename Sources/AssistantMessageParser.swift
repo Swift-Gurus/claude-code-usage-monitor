@@ -7,9 +7,13 @@ import Foundation
  */
 protocol AssistantMessageParsing {
     var promptToolIDs: Set<String> { get }
+
     mutating func parse(
-        model: String?, contentArr: [[String: Any]], timestamp: Date?,
-        rawUsage: [String: Any]?, messageID: String
+        model: String?,
+        contentArr: [[String: Any]],
+        timestamp: Date?,
+        rawUsage: JSONObject?,
+        messageID: String
     ) -> LogMessage?
 }
 
@@ -19,63 +23,41 @@ protocol AssistantMessageParsing {
  solid-description: Parses assistant message content, extracts token usage information, and identifies tool calls that require user responses.
  */
 struct AssistantMessageParser: AssistantMessageParsing {
-    private let toolDataParser: ToolDataParsing
+    private let contentReader: AssistantContentReading
+    private let usageParser: TokenUsageParsing
     private(set) var promptToolIDs: Set<String> = []
 
-    init(toolDataParser: ToolDataParsing = ToolDataParser()) {
-        self.toolDataParser = toolDataParser
+    init(contentReader: AssistantContentReading, usageParser: TokenUsageParsing) {
+        self.contentReader = contentReader
+        self.usageParser = usageParser
     }
 
     mutating func parse(
-        model: String?, contentArr: [[String: Any]], timestamp: Date?,
-        rawUsage: [String: Any]?, messageID: String
+        model: String?,
+        contentArr: [[String: Any]],
+        timestamp: Date?,
+        rawUsage: JSONObject?,
+        messageID: String
     ) -> LogMessage? {
-        var texts: [String] = []
-        var thinkingParts: [String] = []
-        var tools: [LogToolCall] = []
+        let content = contentReader.read(contentArr)
+        promptToolIDs.formUnion(content.tools.filter(\.data.needsPrompt).map(\.id))
 
-        for item in contentArr {
-            let itemType = item["type"] as? String ?? ""
-            switch itemType {
-            case "text":
-                if let t = item["text"] as? String, !t.isEmpty { texts.append(t) }
-            case "thinking":
-                if let t = item["thinking"] as? String, !t.isEmpty { thinkingParts.append(t) }
-            case "tool_use":
-                if let name = item["name"] as? String,
-                   let input = item["input"] as? [String: Any] {
-                    let toolId = item["id"] as? String ?? UUID().uuidString
-                    let toolData = toolDataParser.parseToolData(name: name, input: input)
-                    tools.append(LogToolCall(id: toolId, name: name, data: toolData))
-                    if toolData.needsPrompt {
-                        promptToolIDs.insert(toolId)
-                    }
-                }
-            default: break
-            }
+        guard content.isDisplayable else {
+            return nil
         }
-
-        guard !texts.isEmpty || !tools.isEmpty || !thinkingParts.isEmpty else { return nil }
-
-        let thinking = thinkingParts.isEmpty ? nil : thinkingParts.joined(separator: "\n\n")
         var logMsg = LogMessage(
-            id: messageID, role: .assistant, model: model,
-            timestamp: timestamp, thinking: thinking,
-            textContent: texts, toolCalls: tools,
-            toolResultIDs: [], toolResponses: [:], toolResultContents: [:]
+            id: messageID,
+            role: .assistant,
+            model: model,
+            timestamp: timestamp,
+            thinking: content.thinkingParts.isEmpty ? nil : content.thinkingParts.joined(separator: "\n\n"),
+            textContent: content.texts,
+            toolCalls: content.tools,
+            toolResultIDs: [],
+            toolResponses: [:],
+            toolResultContents: [:]
         )
-        logMsg.usage = parseUsage(rawUsage)
+        logMsg.usage = rawUsage.map { usageParser.usage(from: $0.fields) }
         return logMsg
-    }
-
-    /// Same field names as JSONLParser's private `Usage` type.
-    private func parseUsage(_ raw: [String: Any]?) -> TokenUsage? {
-        guard let raw else { return nil }
-        return TokenUsage(
-            inputTokens: raw["input_tokens"] as? Int ?? 0,
-            outputTokens: raw["output_tokens"] as? Int ?? 0,
-            cacheCreationTokens: raw["cache_creation_input_tokens"] as? Int ?? 0,
-            cacheReadTokens: raw["cache_read_input_tokens"] as? Int ?? 0
-        )
     }
 }

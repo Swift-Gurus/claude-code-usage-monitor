@@ -10,7 +10,9 @@ struct ToolChipView: View {
     let resultContent: String?
     let expandTools: Bool
 
-    private var chipColor: Color { tc.data.chipColor }
+    private var chipColor: Color {
+        tc.data.chipColor
+    }
 
     var body: some View {
         chipBody
@@ -19,9 +21,8 @@ struct ToolChipView: View {
             .background(chipColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 4))
     }
 
-    @ViewBuilder
-    private var chipBody: some View {
-        if !tc.data.hasDetail && resultContent == nil {
+    @ViewBuilder private var chipBody: some View {
+        if !tc.data.hasDetail, resultContent == nil {
             PlainChipRow(tc: tc, color: chipColor)
         } else {
             ExpandableToolChip(tc: tc, resultContent: resultContent, expandTools: expandTools, color: chipColor)
@@ -32,7 +33,8 @@ struct ToolChipView: View {
 #Preview {
     ToolChipView(
         tc: LogToolCall(id: "1", name: "Bash", data: .bash(BashToolData(command: "ls", description: "", timeout: nil))),
-        resultContent: nil, expandTools: false
+        resultContent: nil,
+        expandTools: false
     )
     .padding()
 }

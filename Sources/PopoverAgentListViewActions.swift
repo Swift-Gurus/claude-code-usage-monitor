@@ -7,6 +7,10 @@ import Foundation
  */
 public protocol PopoverAgentListViewActions {
     func updateRowHeights(_ heights: [Int: CGFloat])
-    func headerData(for group: PopoverAccountGroup, rateLimitEvents: [UUID: RateLimitEvent], statsCaches: [UUID: StatsCache]) -> PopoverAccountHeaderData
+    func headerData(
+        for group: PopoverAccountGroup,
+        rateLimitEvents: [UUID: RateLimitEvent],
+        statsCaches: [UUID: StatsCache]
+    ) -> PopoverAccountHeaderData
     func liveAgent(for agent: AgentInfo) -> AgentInfo
 }

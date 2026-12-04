@@ -1,7 +1,7 @@
+@testable import ClaudeUsageBarLib
 import Foundation
 import Observation
 import Testing
-@testable import ClaudeUsageBarLib
 
 /**
  solid-name: StatsPageDataSourceTests
@@ -18,8 +18,13 @@ struct StatsPageDataSourceTests {
         let expected = SessionStats(tokens: SessionTokenStats(inputTokens: 42))
         let dataSource = StatsPageDataSource(
             accounts: [],
-            fileResolver: EmptyStatsSessionFileResolverStub(),
-            fileAggregator: StatsFileAggregatorStub(statsByDay: [dayKey: expected])
+            pipeline: StatsReloadPipeline(
+                fileResolver: EmptyStatsSessionFileResolverStub(),
+                fileAggregator: StatsFileAggregatorStub(statsByDay: [dayKey: expected]),
+                rollupProvider: DefaultStatsRollupProvider()
+            ),
+            boundariesProvider: DefaultPeriodBoundariesProvider(),
+            runner: ReloadTaskRunner()
         )
 
         dataSource.reload()

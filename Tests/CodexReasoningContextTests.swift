@@ -1,6 +1,6 @@
+@testable import ClaudeUsageBarLib
 import Foundation
 import Testing
-@testable import ClaudeUsageBarLib
 
 /**
  solid-name: CodexReasoningContextTests
@@ -9,13 +9,14 @@ import Testing
  */
 @Suite("Codex Reasoning Context")
 struct CodexReasoningContextTests {
-    private let scenarioRunner: CodexMessagesScenarioRunning = CodexMessagesScenarioRunner()
+    private let scenarioRunner: CodexMessagesScenarioRunning = CodexScenarioRunnerFactory().makeMessagesRunner()
 
     @Test("Mirrored reasoning summary is not duplicated")
     func mirroredSummaryIsNotDuplicated() throws {
         let messages = try scenarioRunner.messages("""
         {"timestamp":"2026-08-05T19:52:36.698Z","type":"event_msg","payload":{"type":"agent_reasoning","text":"Designing JSON-formatted responses"}}
-        {"timestamp":"2026-08-05T19:52:36.698Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"Designing JSON-formatted responses"}]}}
+        {"timestamp":"2026-08-05T19:52:36.698Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text",\
+        "text":"Designing JSON-formatted responses"}]}}
         """)
 
         #expect(messages.compactMap(\.thinking) == ["Designing JSON-formatted responses"])
@@ -26,7 +27,8 @@ struct CodexReasoningContextTests {
         let messages = try scenarioRunner.messages("""
         {"timestamp":"2026-08-05T19:52:36.700Z","type":"event_msg","payload":{"type":"agent_reasoning","text":"Planning tool discovery"}}
         {"timestamp":"2026-08-05T19:52:36.710Z","type":"event_msg","payload":{"type":"agent_reasoning","text":"Clarifying tool requirements"}}
-        {"timestamp":"2026-08-05T19:52:36.710Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"Planning tool discovery\nClarifying tool requirements"}]}}
+        {"timestamp":"2026-08-05T19:52:36.710Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text",\
+        "text":"Planning tool discovery\nClarifying tool requirements"}]}}
         """)
 
         #expect(messages.compactMap(\.thinking) == [

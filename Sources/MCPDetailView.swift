@@ -20,15 +20,13 @@ struct MCPDetailView: View {
         .background(Color.cyan.opacity(0.06), in: RoundedRectangle(cornerRadius: 4))
     }
 
-    @ViewBuilder
-    private var inputIfPresent: some View {
+    @ViewBuilder private var inputIfPresent: some View {
         if !data.input.isEmpty {
             MonoTextView(text: data.input.formattedKeyValuePairs())
         }
     }
 
-    @ViewBuilder
-    private var resultIfPresent: some View {
+    @ViewBuilder private var resultIfPresent: some View {
         if let result = resultContent, !result.isEmpty {
             ToolResultView(content: result)
         }

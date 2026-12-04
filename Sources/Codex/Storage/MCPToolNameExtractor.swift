@@ -9,14 +9,16 @@ struct MCPToolNameExtractor: MCPToolNameExtracting {
     private let marker = "tools."
 
     func names(in source: String?) -> [String] {
-        guard let source else { return [] }
+        guard let source else {
+            return []
+        }
 
         var names: [String] = []
         var searchStart = source.startIndex
 
         while let markerRange = source.range(
             of: "tools.mcp__",
-            range: searchStart..<source.endIndex
+            range: searchStart ..< source.endIndex
         ) {
             let nameStart = source.index(markerRange.lowerBound, offsetBy: marker.count)
             var nameEnd = nameStart
@@ -30,7 +32,7 @@ struct MCPToolNameExtractor: MCPToolNameExtracting {
                 expressionEnd = source.index(after: expressionEnd)
             }
 
-            let name = String(source[nameStart..<nameEnd])
+            let name = String(source[nameStart ..< nameEnd])
             if expressionEnd < source.endIndex,
                source[expressionEnd] == "(",
                name.dropFirst("mcp__".count).contains("__") {

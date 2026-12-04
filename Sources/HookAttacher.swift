@@ -7,8 +7,11 @@ import Foundation
  */
 protocol HookAttaching {
     mutating func attach(
-        _ hookCall: LogToolCall, toolUseID: String, timestamp: Date?,
-        into result: inout [LogMessage], assistantIdxByToolUseID: ToolUseIndexing
+        _ hookCall: LogToolCall,
+        toolUseID: String,
+        timestamp: Date?,
+        into result: inout [LogMessage],
+        assistantIdxByToolUseID: ToolUseIndexing
     )
     func existingRef(for toolUseID: String) -> (messageIdx: Int, toolCallIdx: Int)?
     func appendingToolCall(_ toolCall: LogToolCall, to message: LogMessage) -> LogMessage
@@ -23,21 +26,31 @@ struct HookAttacher: HookAttaching {
     private var refManager: HookReferenceTracking
     private let messageFactory: MessageFactory
 
-    init(refManager: HookReferenceTracking = HookReferenceManager(), messageFactory: MessageFactory = DefaultMessageFactory()) {
+    init(
+        refManager: HookReferenceTracking,
+        messageFactory: MessageFactory
+    ) {
         self.refManager = refManager
         self.messageFactory = messageFactory
     }
 
     mutating func attach(
-        _ hookCall: LogToolCall, toolUseID: String, timestamp: Date?,
-        into result: inout [LogMessage], assistantIdxByToolUseID: ToolUseIndexing
+        _ hookCall: LogToolCall,
+        toolUseID: String,
+        timestamp: Date?,
+        into result: inout [LogMessage],
+        assistantIdxByToolUseID: ToolUseIndexing
     ) {
         let idx: Int
         if let assistantIdx = assistantIdxByToolUseID.messageIndex(forToolUseID: toolUseID) {
             result[assistantIdx] = messageFactory.appendingToolCall(hookCall, to: result[assistantIdx])
             idx = assistantIdx
         } else {
-            result.append(messageFactory.makeSystemMessage(id: "system-\(result.count)", timestamp: timestamp, toolCalls: [hookCall]))
+            result.append(messageFactory.makeSystemMessage(
+                id: "system-\(result.count)",
+                timestamp: timestamp,
+                toolCalls: [hookCall]
+            ))
             idx = result.count - 1
         }
         refManager.setRef((idx, result[idx].toolCalls.count - 1), for: toolUseID)

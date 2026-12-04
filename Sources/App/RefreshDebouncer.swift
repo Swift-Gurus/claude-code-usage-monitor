@@ -5,7 +5,9 @@ final class RefreshDebouncer {
     private var inFlight = false
 
     func run(_ work: (@escaping () -> Void) -> Void, completion: @escaping () -> Void) {
-        guard !inFlight else { return }
+        guard !inFlight else {
+            return
+        }
         inFlight = true
         work { [weak self] in
             self?.inFlight = false

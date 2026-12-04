@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: CodexRolloutStoreStub
@@ -9,14 +9,31 @@ import Foundation
 struct CodexRolloutStoreStub: CodexRolloutReading {
     let urls: [URL]
 
-    func indexedSessionTitles() -> [String: String] { [:] }
-    func rolloutURLs(modifiedSince date: Date) -> [URL] { urls }
-    func rolloutURL(threadID: String) -> URL? { nil }
-    func rolloutEvents(threadID: String, limit: Int) -> [CodexRolloutEvent] { [] }
-    func parsedRollout(threadID: String, fallbackTitle: String) -> CodexParsedRollout? { nil }
+    func indexedSessionTitles() -> [String: String] {
+        [:]
+    }
+
+    func rolloutURLs(modifiedSince _: Date) -> [URL] {
+        urls
+    }
+
+    func rolloutURL(threadID _: String) -> URL? {
+        nil
+    }
+
+    func rolloutEvents(threadID _: String, limit _: Int) -> [CodexRolloutEvent] {
+        []
+    }
+
+    func parsedRollout(threadID _: String, fallbackTitle _: String) -> CodexParsedRollout? {
+        nil
+    }
+
     func recentParsedRollouts(
-        now: Date,
-        threshold: TimeInterval,
-        titlesByID: [String: String]
-    ) -> [String: CodexParsedRollout] { [:] }
+        now _: Date,
+        threshold _: TimeInterval,
+        titlesByID _: [String: String]
+    ) -> [String: CodexParsedRollout] {
+        [:]
+    }
 }

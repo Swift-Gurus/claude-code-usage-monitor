@@ -19,20 +19,32 @@ struct LogViewerContentContainer<Header: View, TaskPanel: View, MessageScroll: V
 
     var body: some View {
         LogContentContainer(
-            showHeader: showHeader, header: header,
-            showTaskPanel: showTaskPanel, taskPanel: taskPanel,
-            messageScroll: messageScroll, inputFooter: inputFooter,
-            pendingPrompt: pendingPrompt, bridge: bridge, canSendInput: canSendInput,
-            onAppearLifecycle: onAppearLifecycle, onDisappearLifecycle: {}
-        )
+            showHeader: showHeader,
+            header: header,
+            showTaskPanel: showTaskPanel,
+            taskPanel: taskPanel,
+            messageScroll: messageScroll,
+            inputFooter: inputFooter,
+            pendingPrompt: pendingPrompt,
+            bridge: bridge,
+            canSendInput: canSendInput,
+            onAppearLifecycle: onAppearLifecycle
+        ) {}
     }
 }
 
 #Preview {
+    let noOpLifecycle: () async -> Void = { await Task.yield() }
     LogViewerContentContainer(
-        showHeader: true, header: { Text("Header") },
-        showTaskPanel: false, taskPanel: { EmptyView() },
-        messageScroll: { Text("Messages") }, inputFooter: { EmptyView() },
-        pendingPrompt: nil, bridge: nil, canSendInput: false, onAppearLifecycle: {}
+        showHeader: true,
+        header: { Text("Header") },
+        showTaskPanel: false,
+        taskPanel: { EmptyView() },
+        messageScroll: { Text("Messages") },
+        inputFooter: { EmptyView() },
+        pendingPrompt: nil,
+        bridge: nil,
+        canSendInput: false,
+        onAppearLifecycle: noOpLifecycle
     )
 }

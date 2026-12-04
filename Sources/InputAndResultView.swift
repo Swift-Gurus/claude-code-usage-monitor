@@ -16,8 +16,7 @@ struct InputAndResultView: View {
         }
     }
 
-    @ViewBuilder
-    private var resultIfPresent: some View {
+    @ViewBuilder private var resultIfPresent: some View {
         if let result = resultContent, !result.isEmpty {
             ToolResultView(content: result)
         }

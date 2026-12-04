@@ -23,5 +23,5 @@ struct StatsTokenTotalsView: View {
 }
 
 #Preview {
-    StatsTokenTotalsView(tokens: SessionTokenStats(inputTokens: 1000, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 9000))
+    StatsTokenTotalsView(tokens: SessionTokenStats(inputTokens: 1_000, outputTokens: 500, cacheCreationTokens: 0, cacheReadTokens: 9_000))
 }

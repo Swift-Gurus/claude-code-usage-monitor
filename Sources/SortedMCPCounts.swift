@@ -18,6 +18,6 @@ struct SortedMCPCounts {
     let byServer: [String: MCPCallStats.ServerStats]
 
     var entries: [(label: String, count: Int)] {
-        sortedNestedCounts(byServer, counts: \.countsByTool, label: { "\($0) · \($1)" })
+        sortedNestedCounts(byServer, counts: \.countsByTool) { "\($0) · \($1)" }
     }
 }

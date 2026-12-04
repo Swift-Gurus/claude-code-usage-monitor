@@ -8,13 +8,15 @@ import Foundation
 struct CodexResponseMessageHandler: CodexResponseItemHandling {
     private let roleResolver: CodexMessageRoleResolving
 
-    init(roleResolver: CodexMessageRoleResolving = CodexMessageRoleResolver()) {
+    init(roleResolver: CodexMessageRoleResolving) {
         self.roleResolver = roleResolver
     }
 
     func handle(_ rollout: CodexTimestampedRollout, state: CodexLogParseState) {
-        let textContent = (rollout.payload.content ?? []).compactMap(\.text).filter { !$0.isEmpty }
-        guard !textContent.isEmpty else { return }
+        let textContent = rollout.payload.content.compactMap(\.text).filter { !$0.isEmpty }
+        guard !textContent.isEmpty else {
+            return
+        }
 
         state.messages.appendMessage(LogMessage(
             id: "codex-message-\(rollout.offset)",
@@ -29,5 +31,4 @@ struct CodexResponseMessageHandler: CodexResponseItemHandling {
             toolResultContents: [:]
         ))
     }
-
 }

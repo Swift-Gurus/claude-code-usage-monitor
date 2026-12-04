@@ -7,7 +7,7 @@ import Foundation
  */
 protocol CodexEventContentNormalizing {
     func text(_ value: String?) -> String?
-    func toolResult(from rawValue: String?, decodedObject: [String: Any]?) -> String?
+    func toolResult(from rawValue: String?, decodedObject: JSONObject?) -> String?
     func eventResult(from payload: CodexRolloutPayload) -> String?
     func errorText(from payload: CodexRolloutPayload) -> String?
     func genericEventText(from payload: CodexRolloutPayload) -> String?

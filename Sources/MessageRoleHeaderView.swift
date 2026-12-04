@@ -15,7 +15,9 @@ struct MessageRoleHeaderView: View {
             dot
             label
             Spacer()
-            if let timestamp { timestampText(timestamp) }
+            if let timestamp {
+                timestampText(timestamp)
+            }
         }
     }
 

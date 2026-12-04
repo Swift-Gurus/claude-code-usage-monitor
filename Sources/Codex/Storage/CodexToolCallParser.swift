@@ -10,8 +10,8 @@ struct CodexToolCallParser: CodexToolCallParsing {
     private let mcpToolNameExtractor: MCPToolNameExtracting
 
     init(
-        toolDataParser: ToolDataParsing = ToolDataParser(),
-        mcpToolNameExtractor: MCPToolNameExtracting = MCPToolNameExtractor()
+        toolDataParser: ToolDataParsing,
+        mcpToolNameExtractor: MCPToolNameExtracting
     ) {
         self.toolDataParser = toolDataParser
         self.mcpToolNameExtractor = mcpToolNameExtractor

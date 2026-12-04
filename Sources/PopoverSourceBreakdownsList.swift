@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One divider + breakdown per non-empty source (CLI/Commander).
 struct PopoverSourceBreakdownsList: View {
-    let sources: [(name: String, icon: String, source: SourceStats)]
+    let sources: [PopoverNamedSource]
 
     var body: some View {
         ForEach(sources, id: \.name) { item in
@@ -14,6 +14,10 @@ struct PopoverSourceBreakdownsList: View {
 
 #Preview {
     PopoverSourceBreakdownsList(sources: [
-        ("CLI", "terminal", SourceStats(total: SourceModelStats(cost: 4, linesAdded: 100, linesRemoved: 20)))
+        PopoverNamedSource(
+            name: "CLI",
+            icon: "terminal",
+            source: SourceStats(total: SourceModelStats(cost: 4, linesAdded: 100, linesRemoved: 20))
+        )
     ])
 }

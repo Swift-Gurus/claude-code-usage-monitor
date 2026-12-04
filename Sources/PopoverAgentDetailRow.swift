@@ -18,10 +18,24 @@ struct PopoverAgentDetailRow: View {
 #Preview {
     PopoverAgentDetailRow(
         agent: AgentInfo(
-            pid: 1, model: "Sonnet", agentName: "Preview", contextPercent: 40, contextWindow: 200_000,
-            cost: 1.25, linesAdded: 10, linesRemoved: 2, workingDir: "/tmp", sessionID: "s",
-            durationMs: 0, apiDurationMs: 0, updatedAt: 0, cpuUsage: 0, isIdle: false, source: .cli
+            pid: 1,
+            model: "Sonnet",
+            agentName: "Preview",
+            contextPercent: 40,
+            contextWindow: 200_000,
+            cost: 1.25,
+            linesAdded: 10,
+            linesRemoved: 2,
+            workingDir: "/tmp",
+            sessionID: "s",
+            durationMs: 0,
+            apiDurationMs: 0,
+            updatedAt: 0,
+            cpuUsage: 0,
+            isIdle: false,
+            source: .cli
         ),
-        addedColor: .green, removedColor: .red
+        addedColor: .green,
+        removedColor: .red
     )
 }

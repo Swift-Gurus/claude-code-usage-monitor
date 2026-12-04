@@ -27,6 +27,6 @@ struct TodoChecklistView: View {
 #Preview {
     TodoChecklistView(todos: [
         TodoItem(content: "Write tests", status: "completed"),
-        TodoItem(content: "Fix bug", status: "in_progress"),
+        TodoItem(content: "Fix bug", status: "in_progress")
     ])
 }

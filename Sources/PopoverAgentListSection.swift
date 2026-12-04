@@ -15,8 +15,13 @@ struct PopoverAgentListSection<AccountHeader: View>: View {
     var body: some View {
         if hasAgents {
             PopoverAgentListScrollView(
-                items: items, colors: colors, rowSpacing: rowSpacing, viewportHeight: viewportHeight,
-                accountHeader: accountHeader, onSelectAgent: onSelectAgent, onRowHeightsChange: onRowHeightsChange
+                items: items,
+                colors: colors,
+                rowSpacing: rowSpacing,
+                viewportHeight: viewportHeight,
+                accountHeader: accountHeader,
+                onSelectAgent: onSelectAgent,
+                onRowHeightsChange: onRowHeightsChange
             )
         } else if isLoading {
             LoadingStateView(message: "Loading active agents...")

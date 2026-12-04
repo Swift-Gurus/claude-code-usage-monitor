@@ -9,85 +9,49 @@ protocol CodexThreadReading {
 
 struct CodexSQLiteThreadStore: CodexThreadReading {
     private let database: SQLiteReading
+    private let threadQueries: CodexThreadQueries
+    private let edgeQueries: CodexSpawnEdgeQueries
+    private let threadMapper: CodexStateThreadMapping
 
-    init(database: SQLiteReading) {
+    init(
+        database: SQLiteReading,
+        threadQueries: CodexThreadQueries,
+        edgeQueries: CodexSpawnEdgeQueries,
+        threadMapper: CodexStateThreadMapping
+    ) {
         self.database = database
+        self.threadQueries = threadQueries
+        self.edgeQueries = edgeQueries
+        self.threadMapper = threadMapper
     }
 
     func recentThreads(updatedSince minimumDate: Date) -> [CodexStateThread] {
-        let query = SQLQuery(
-            select: [
-                "id",
-                "title",
-                "cwd",
-                "updated_at",
-                "created_at",
-                "COALESCE(model, '') AS model",
-                "COALESCE(tokens_used, 0) AS tokens_used"
-            ],
-            from: "threads",
-            where: "archived = 0 AND updated_at >= ?",
-            orderBy: "updated_at DESC"
-        )
-        return database
-            .fetchAll(CodexThreadRow.self, query: query, bindings: [.int64(Int64(minimumDate.timeIntervalSince1970))])
-            .compactMap(makeStateThread)
+        database
+            .fetchAll(
+                CodexThreadRow.self,
+                query: threadQueries.recentThreads(),
+                bindings: [.int64(Int64(minimumDate.timeIntervalSince1970))]
+            )
+            .compactMap(threadMapper.thread)
     }
 
     func thread(id: String) -> CodexStateThread? {
-        let query = SQLQuery(
-            select: [
-                "id",
-                "title",
-                "cwd",
-                "updated_at",
-                "created_at",
-                "COALESCE(model, '') AS model",
-                "COALESCE(tokens_used, 0) AS tokens_used"
-            ],
-            from: "threads",
-            where: "id = ?",
-            limit: 1
-        )
-        return database
-            .fetchOne(CodexThreadRow.self, query: query, bindings: [.text(id)])
-            .flatMap(makeStateThread)
+        database
+            .fetchOne(CodexThreadRow.self, query: threadQueries.thread(), bindings: [.text(id)])
+            .flatMap(threadMapper.thread)
     }
 
     func childThreadIDs(parentThreadID: String) -> [String] {
-        let query = SQLQuery(
-            select: ["child_thread_id"],
-            from: "thread_spawn_edges",
-            where: "parent_thread_id = ?",
-            orderBy: "rowid DESC"
-        )
-        return database
-            .fetchAll(CodexSpawnEdgeRow.self, query: query, bindings: [.text(parentThreadID)])
+        database
+            .fetchAll(CodexSpawnEdgeRow.self, query: edgeQueries.childThreads(), bindings: [.text(parentThreadID)])
             .map(\.childThreadID)
     }
 
     func allChildThreadIDs() -> Set<String> {
-        let query = SQLQuery(
-            select: ["child_thread_id"],
-            from: "thread_spawn_edges"
-        )
-        return Set(
+        Set(
             database
-                .fetchAll(CodexSpawnEdgeRow.self, query: query, bindings: [])
+                .fetchAll(CodexSpawnEdgeRow.self, query: edgeQueries.allChildThreads(), bindings: [])
                 .map(\.childThreadID)
-        )
-    }
-
-    private func makeStateThread(from row: CodexThreadRow) -> CodexStateThread? {
-        guard !row.id.isEmpty, !row.cwd.isEmpty else { return nil }
-        return CodexStateThread(
-            id: row.id,
-            title: row.title,
-            cwd: row.cwd,
-            model: row.model,
-            updatedAt: Date(timeIntervalSince1970: row.updatedAt),
-            createdAt: Date(timeIntervalSince1970: row.createdAt),
-            tokensUsed: row.tokensUsed
         )
     }
 }

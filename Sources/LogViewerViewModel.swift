@@ -7,7 +7,7 @@ import Foundation
  solid-description: Manages log messages, task state, and view lifecycle for the log viewer.
  */
 @Observable
-final class LogViewerViewModel: LogViewerState, LogViewerActions {
+final class LogViewerViewModel: LogViewerState {
     private(set) var messages: [LogMessage] = []
     private(set) var displayedMessages: [LogMessage] = []
     private(set) var isLoading = true
@@ -16,99 +16,59 @@ final class LogViewerViewModel: LogViewerState, LogViewerActions {
     private(set) var toolResultLookup: [String: String] = [:]
     private(set) var pendingPrompt: LogToolCall?
     private(set) var sessionStats = SessionStats()
-    private var lastMtime: Date?
-    private var activityTask: Task<Void, Never>?
 
-    private let agent: AgentInfo
-    private let target: LogTarget
-    private let parser: LogMessageParsing
-    private let modelResolver: ModelResolving
-    private let urlResolver: LogURLResolving
-    private let fileSystem: FileSystemProviding
-
-    init(
-        agent: AgentInfo,
-        target: LogTarget,
-        parser: LogMessageParsing = LogParser(),
-        modelResolver: ModelResolving = ClaudeModelAdapter(),
-        urlResolver: LogURLResolving = LogURLResolver(),
-        fileSystem: FileSystemProviding = FileManager.default
-    ) {
-        self.agent = agent
-        self.target = target
-        self.parser = parser
-        self.modelResolver = modelResolver
-        self.urlResolver = urlResolver
-        self.fileSystem = fileSystem
-    }
-
-    deinit {
-        activityTask?.cancel()
-    }
+    private let location: LogFileLocating
+    private let snapshots: LogSnapshotLoading
+    private let roleLabeler: LogRoleLabeling
+    private let lifecycle: LogViewLifecycleRunning
 
     var fileURL: URL {
-        urlResolver.resolveURL(agent: agent, target: target)
+        location.fileURL
+    }
+
+    init(
+        location: LogFileLocating,
+        snapshots: LogSnapshotLoading,
+        roleLabeler: LogRoleLabeling,
+        lifecycle: LogViewLifecycleRunning
+    ) {
+        self.location = location
+        self.snapshots = snapshots
+        self.roleLabeler = roleLabeler
+        self.lifecycle = lifecycle
     }
 
     func roleLabel(_ msg: LogMessage) -> String {
-        switch msg.role {
-        case .user: return "User"
-        case .assistant:
-            if let model = msg.model, !model.isEmpty {
-                return modelResolver.resolve(modelID: model).displayName
-            }
-            return "Assistant"
-        case .system: return "Hook"
-        }
+        roleLabeler.roleLabel(msg)
     }
 
+    private func apply(_ snapshot: LogSnapshot) {
+        messages = snapshot.messages
+        displayedMessages = snapshot.derived.displayedMessages
+        taskList = snapshot.derived.taskList
+        completedTaskCount = snapshot.derived.completedTaskCount
+        toolResultLookup = snapshot.derived.toolResultLookup
+        pendingPrompt = snapshot.derived.pendingPrompt
+        sessionStats = snapshot.derived.sessionStats
+    }
+}
+
+extension LogViewerViewModel: LogViewerActions {
     func loadMessages() async {
-        let url = fileURL
-        let cached = lastMtime
-        let fs = fileSystem
-
-        let (msgs, mtime): ([LogMessage], Date?) = await Task.detached(priority: .utility) { [parser] in
-            let attrs = try? fs.attributesOfItem(atPath: url.path)
-            let mtime = attrs?[.modificationDate] as? Date
-            if let cached, let mtime, cached == mtime {
-                return ([], mtime)
-            }
-            return (parser.parseMessages(at: url), mtime)
-        }.value
-
-        if let mtime { lastMtime = mtime }
-        if !msgs.isEmpty {
-            messages = msgs
-            rebuildDerivedState(from: msgs)
+        if let snapshot = await snapshots.loadChanges(at: fileURL) {
+            apply(snapshot)
         }
+        // 6. loading state managing
         isLoading = false
     }
 
     func startViewLifecycle(bridge: TTYBridge?) async {
-        if let bridge {
-            bridge.onActivity = { [weak self] in
-                self?.activityTask?.cancel()
-                self?.activityTask = Task { await self?.loadMessages() }
-            }
-        }
-        await loadMessages()
-        await poll(interval: .seconds(2)) { [weak self] in
+        await lifecycle.run(bridge: bridge) { [weak self] in
             await self?.loadMessages()
         }
     }
 
     func send(_ text: String, via bridge: TTYBridge?) {
         bridge?.send(text.trimmingCharacters(in: .whitespacesAndNewlines))
-    }
-
-    private func rebuildDerivedState(from messages: [LogMessage]) {
-        displayedMessages = messages.filter { !$0.textContent.isEmpty || !$0.toolCalls.isEmpty || $0.thinking != nil }
-
-        let reconstruction = TaskListReconstruction(messages: messages)
-        taskList = reconstruction.tasks
-        completedTaskCount = reconstruction.tasks.filter { $0.status == "completed" }.count
-        toolResultLookup = reconstruction.toolResultLookup
-        pendingPrompt = reconstruction.pendingPrompt
-        sessionStats = SessionStatsAggregator(messages: messages).aggregate()
     }
 }

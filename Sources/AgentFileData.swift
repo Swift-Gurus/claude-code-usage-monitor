@@ -1,60 +1,10 @@
 import Foundation
 
-/// Codable representation of .agent.json files.
-/// Used for both writing (CommanderSupport) and reading (AgentTracker).
-/// Rate limit window data (5-hour or 7-day).
-public struct RateLimitWindow: Codable {
-    public let usedPercentage: Double?
-    public let resetsAt: Double?  // Unix epoch seconds
-
-    public init(usedPercentage: Double? = nil, resetsAt: Double? = nil) {
-        self.usedPercentage = usedPercentage
-        self.resetsAt = resetsAt
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case usedPercentage = "used_pct"
-        case resetsAt = "resets_at"
-    }
-
-    private static let durationFormatter: DateComponentsFormatter = {
-        let f = DateComponentsFormatter()
-        f.allowedUnits = [.day, .hour, .minute]
-        f.unitsStyle = .abbreviated
-        f.maximumUnitCount = 2
-        return f
-    }()
-
-    /// Time remaining until reset, e.g. "2h 19m" or "6d 23h".
-    public var resetsInText: String? {
-        guard let resets = resetsAt else { return nil }
-        let remaining = resets - Date().timeIntervalSince1970
-        guard remaining > 0 else { return nil }
-        return Self.durationFormatter.string(from: remaining)
-    }
-}
-
-/// Rate limits from statusline (Pro/Max plans only).
-public struct RateLimits: Codable {
-    public let fiveHour: RateLimitWindow?
-    public let sevenDay: RateLimitWindow?
-
-    public init(fiveHour: RateLimitWindow? = nil, sevenDay: RateLimitWindow? = nil) {
-        self.fiveHour = fiveHour
-        self.sevenDay = sevenDay
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case fiveHour = "five_hour"
-        case sevenDay = "seven_day"
-    }
-
-    /// True if any rate limit data is available.
-    public var hasData: Bool {
-        (fiveHour?.usedPercentage != nil) || (sevenDay?.usedPercentage != nil)
-    }
-}
-
+/**
+ solid-name: AgentFileData
+ solid-category: model
+ solid-description: Codable representation of .agent.json files. Used for both writing by Commander support and reading by the agent tracker.
+ */
 public struct AgentFileData: Codable {
     public let pid: Int
     public let model: String
@@ -72,11 +22,18 @@ public struct AgentFileData: Codable {
     public let rateLimits: RateLimits?
 
     public init(
-        pid: Int, model: String, agentName: String,
-        contextPercent: Int, contextWindow: Int?,
-        cost: Double, linesAdded: Int, linesRemoved: Int,
-        workingDir: String, sessionID: String,
-        durationMs: Double?, apiDurationMs: Double?,
+        pid: Int,
+        model: String,
+        agentName: String,
+        contextPercent: Int,
+        contextWindow: Int?,
+        cost: Double,
+        linesAdded: Int,
+        linesRemoved: Int,
+        workingDir: String,
+        sessionID: String,
+        durationMs: Double?,
+        apiDurationMs: Double?,
         updatedAt: TimeInterval,
         rateLimits: RateLimits? = nil
     ) {
@@ -94,20 +51,5 @@ public struct AgentFileData: Codable {
         self.apiDurationMs = apiDurationMs
         self.updatedAt = updatedAt
         self.rateLimits = rateLimits
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case pid, model, cost
-        case agentName = "agent_name"
-        case contextPercent = "context_pct"
-        case contextWindow = "context_window"
-        case linesAdded = "lines_added"
-        case linesRemoved = "lines_removed"
-        case workingDir = "working_dir"
-        case sessionID = "session_id"
-        case durationMs = "duration_ms"
-        case apiDurationMs = "api_duration_ms"
-        case updatedAt = "updated_at"
-        case rateLimits = "rate_limits"
     }
 }

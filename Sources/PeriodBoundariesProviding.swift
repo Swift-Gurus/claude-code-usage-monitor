@@ -16,6 +16,6 @@ protocol PeriodBoundariesProviding {
  */
 struct DefaultPeriodBoundariesProvider: PeriodBoundariesProviding {
     func boundaries(now: Date) -> PeriodBoundaries {
-        PeriodBoundaries(now: now)
+        PeriodBoundaries(now: now, calendar: .current)
     }
 }

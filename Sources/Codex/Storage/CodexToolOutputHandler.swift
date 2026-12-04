@@ -12,10 +12,10 @@ struct CodexToolOutputHandler: CodexResponseItemHandling {
     private let resultAttacher: CodexToolResultAttaching
 
     init(
-        jsonDecoder: JSONDictionaryDecoding = JSONDictionaryDecoder(),
-        textContentResolver: CodexTextContentResolving = CodexTextContentResolver(),
-        contentNormalizer: CodexEventContentNormalizing = CodexEventContentNormalizer(),
-        resultAttacher: CodexToolResultAttaching = CodexToolResultAttacher()
+        jsonDecoder: JSONDictionaryDecoding,
+        textContentResolver: CodexTextContentResolving,
+        contentNormalizer: CodexEventContentNormalizing,
+        resultAttacher: CodexToolResultAttaching
     ) {
         self.jsonDecoder = jsonDecoder
         self.textContentResolver = textContentResolver

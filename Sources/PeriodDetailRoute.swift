@@ -9,16 +9,20 @@ struct PeriodDetailRoute: View {
 
     var body: some View {
         DetailScreenView(
-            label: label, statsResolver: statsResolver,
-            settings: settings, filterAccountID: Binding(get: { navigation.filterAccountID }, set: { navigation.filterAccountID = $0 }),
-            onBack: navigation.dismissPeriod, onViewStatsPage: { navigation.viewStatsPage(for: label) }
-        )
+            label: label,
+            statsResolver: statsResolver,
+            settings: settings,
+            filterAccountID: Binding(get: { navigation.filterAccountID }, set: { navigation.filterAccountID = $0 }),
+            onBack: navigation.dismissPeriod
+        ) { navigation.viewStatsPage(for: label) }
     }
 }
 
 #Preview {
     PeriodDetailRoute(
-        label: "Today", statsResolver: PopoverPeriodStatsResolver(data: UsageData(), filterAccountID: nil),
-        settings: AppSettings(), navigation: PopoverNavigationState()
+        label: "Today",
+        statsResolver: PopoverPeriodStatsResolver(data: UsageDataFactory().makeUsageData(), filterAccountID: nil),
+        settings: AppSettings(),
+        navigation: PopoverNavigationState()
     )
 }

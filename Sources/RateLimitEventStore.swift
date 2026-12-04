@@ -9,20 +9,20 @@ final class RateLimitEventStore {
     private let loader: RateLimitEventLoading
     private let runner = ReloadTaskRunner()
 
-    init(loader: RateLimitEventLoading = DefaultRateLimitEventLoader()) {
+    init(loader: RateLimitEventLoading) {
         self.loader = loader
     }
 
     func reload(accounts: [Account]) {
-        let loader = loader
+        let eventLoader = loader
         runner.run { [weak self] in
-            var events: [UUID: RateLimitEvent] = [:]
+            var loadedEvents: [UUID: RateLimitEvent] = [:]
             for account in accounts {
-                if let event = loader.lastEvent(claudeDir: account.claudeDir) {
-                    events[account.id] = event
+                if let latest = eventLoader.lastEvent(claudeDir: account.claudeDir) {
+                    loadedEvents[account.id] = latest
                 }
             }
-            await self?.updateEvents(events)
+            await self?.updateEvents(loadedEvents)
         }
     }
 

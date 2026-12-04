@@ -8,7 +8,7 @@ import Foundation
 struct CodexMCPFailureFormatter: CodexMCPFailureFormatting {
     private let jsonRenderer: JSONValueTextRendering
 
-    init(jsonRenderer: JSONValueTextRendering = JSONValueTextRenderer()) {
+    init(jsonRenderer: JSONValueTextRendering) {
         self.jsonRenderer = jsonRenderer
     }
 

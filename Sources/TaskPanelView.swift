@@ -18,12 +18,12 @@ struct TaskPanelView: View {
         .padding(10)
     }
 
-    @ViewBuilder
-    private var progressBarIfNeeded: some View {
+    @ViewBuilder private var progressBarIfNeeded: some View {
         if !tasks.isEmpty {
             ContextProgressBar(
                 contextPercent: TaskCompletionPercent(completed: completedCount, total: tasks.count).value,
-                label: "", barHeight: 4
+                label: "",
+                barHeight: 4
             )
         }
     }
@@ -34,7 +34,7 @@ struct TaskPanelView: View {
         tasks: [
             TaskListItem(id: "1", content: "Investigate crash", status: "completed", activeForm: "Investigating crash"),
             TaskListItem(id: "2", content: "Write fix", status: "in_progress", activeForm: "Writing fix"),
-            TaskListItem(id: "3", content: "Add tests", status: "pending", activeForm: "Adding tests"),
+            TaskListItem(id: "3", content: "Add tests", status: "pending", activeForm: "Adding tests")
         ],
         completedCount: 1
     )

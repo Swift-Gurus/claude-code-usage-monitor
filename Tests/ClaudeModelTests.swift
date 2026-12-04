@@ -1,9 +1,8 @@
-import Testing
 @testable import ClaudeUsageBarLib
+import Testing
 
 @Suite("ClaudeModel")
 struct ClaudeModelTests {
-
     // MARK: - Model ID Matching
 
     @Test("Matches Opus 4.6 model IDs")

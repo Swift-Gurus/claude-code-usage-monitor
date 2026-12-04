@@ -16,10 +16,15 @@ struct PopoverAgentGrouping {
         accounts.compactMap { account in
             let active = workingAgents.filter { $0.accountID == account.id }
             let idle = idleAgents.filter { $0.accountID == account.id }
-            guard !active.isEmpty || !idle.isEmpty else { return nil }
+            guard !active.isEmpty || !idle.isEmpty else {
+                return nil
+            }
             return PopoverAccountGroup(
-                accountID: account.id, accountName: account.displayName, accountType: account.accountType,
-                active: active, idle: idle
+                accountID: account.id,
+                accountName: account.displayName,
+                accountType: account.accountType,
+                active: active,
+                idle: idle
             )
         }
     }
@@ -33,11 +38,16 @@ struct PopoverAgentGrouping {
         return unknownIDs.compactMap { accountID in
             let active = unknownActive.filter { $0.accountID == accountID }
             let idle = unknownIdle.filter { $0.accountID == accountID }
-            guard let sample = (active + idle).first else { return nil }
+            guard let sample = (active + idle).first else {
+                return nil
+            }
             let inferredType: AccountType = (active + idle).contains { $0.rateLimits?.hasData == true } ? .proPlan : .enterprise
             return PopoverAccountGroup(
-                accountID: accountID, accountName: sample.accountName, accountType: inferredType,
-                active: active, idle: idle
+                accountID: accountID,
+                accountName: sample.accountName,
+                accountType: inferredType,
+                active: active,
+                idle: idle
             )
         }
     }

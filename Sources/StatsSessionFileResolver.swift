@@ -30,18 +30,18 @@ actor StatsSessionFileResolver: StatsSessionFileResolving {
     private let codexRolloutStore: CodexRolloutReading
 
     init(
-        workingDirCollector: SessionWorkingDirCollecting = SessionWorkingDirCollector(),
-        sessionResolver: StatsSessionResolving = StatsSessionResolver(),
-        codexRolloutStore: CodexRolloutReading? = nil
+        workingDirCollector: SessionWorkingDirCollecting,
+        sessionResolver: StatsSessionResolving,
+        codexRolloutStore: CodexRolloutReading
     ) {
         self.workingDirCollector = workingDirCollector
         self.sessionResolver = sessionResolver
-        self.codexRolloutStore = codexRolloutStore ?? CodexRolloutStore(paths: CodexPaths())
+        self.codexRolloutStore = codexRolloutStore
     }
 
-    func resolveFiles(accounts: [Account], monthStart: Date) async -> Set<StatsSessionFile> {
-        var files = Set(codexRolloutStore.rolloutURLs(modifiedSince: monthStart).map {
-            StatsSessionFile(url: $0, format: .codex)
+    func resolveFiles(accounts: [Account], monthStart: Date) -> Set<StatsSessionFile> {
+        var files = Set(codexRolloutStore.rolloutURLs(modifiedSince: monthStart).map { url in
+            StatsSessionFile(url: url, format: .codex)
         })
         for account in accounts {
             for (sessionID, workingDir) in workingDirs(for: account, since: monthStart) {

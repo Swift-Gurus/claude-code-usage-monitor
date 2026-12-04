@@ -22,8 +22,7 @@ struct ToolChipLabel: View {
             .foregroundStyle(color)
     }
 
-    @ViewBuilder
-    private var summaryIfPresent: some View {
+    @ViewBuilder private var summaryIfPresent: some View {
         if !tc.data.summary.isEmpty {
             SummaryTextView(text: tc.data.summary)
         }

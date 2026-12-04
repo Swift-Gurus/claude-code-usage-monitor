@@ -6,6 +6,6 @@ import Foundation
  solid-description: Represents content blocks and error status returned by a Codex MCP invocation.
  */
 struct CodexMCPResult: Decodable {
-    let content: [CodexMessageContent]?
-    let isError: Bool?
+    let content: DefaultingList<CodexMessageContent>
+    let isError: CodexErrorFlag
 }

@@ -22,11 +22,11 @@ actor StatsFileAggregator: StatsFileAggregating {
     private let dayFormatter: DayFormatting
 
     init(
-        claudeParser: LogMessageParsing = LogParser(),
-        codexParser: LogMessageParsing = CodexLogParser(includeTokenUsageMessages: true),
-        fileSystem: FileSystemProviding = FileManager.default,
-        cache: StatsFileCache = StatsFileCache(),
-        dayFormatter: DayFormatting = DayFormatter()
+        claudeParser: LogMessageParsing,
+        codexParser: LogMessageParsing,
+        fileSystem: FileSystemProviding,
+        cache: StatsFileCache,
+        dayFormatter: DayFormatting
     ) {
         self.claudeParser = claudeParser
         self.codexParser = codexParser
@@ -35,7 +35,7 @@ actor StatsFileAggregator: StatsFileAggregating {
         self.dayFormatter = dayFormatter
     }
 
-    func aggregate(files: Set<StatsSessionFile>) async -> [String: SessionStats] {
+    func aggregate(files: Set<StatsSessionFile>) -> [String: SessionStats] {
         var combined: [String: SessionStats] = [:]
         for file in files {
             for (dayKey, stats) in statsByDay(for: file) {
@@ -50,14 +50,18 @@ actor StatsFileAggregator: StatsFileAggregating {
         return cache.statsByDay(for: file.url, mtime: mtime) {
             let messages = parser(for: file.format).parseMessages(at: file.url)
             let fallbackDay = dayFormatter.dayString(from: mtime ?? Date())
-            return SessionStatsAggregator(messages: messages).aggregateByDay(fallbackDay: fallbackDay)
+            return SessionStatsAggregatorFactory().makeAggregator(messages: messages, dayFormatter: dayFormatter)
+                .aggregateByDay(fallbackDay: fallbackDay)
         }
     }
 
     private func parser(for format: StatsSessionFile.Format) -> LogMessageParsing {
         switch format {
-        case .claude: return claudeParser
-        case .codex: return codexParser
+        case .claude:
+            claudeParser
+
+        case .codex:
+            codexParser
         }
     }
 

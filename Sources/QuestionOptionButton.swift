@@ -34,5 +34,5 @@ struct QuestionOptionButton: View {
 }
 
 #Preview {
-    QuestionOptionButton(option: ToolQuestionOption(label: "Yes", description: "Confirm"), isSelected: true, onTap: {})
+    QuestionOptionButton(option: ToolQuestionOption(label: "Yes", description: "Confirm"), isSelected: true) {}
 }

@@ -15,7 +15,7 @@ public struct SessionStats: Equatable, Sendable {
         self.tokens = tokens
     }
 
-    public mutating func merge(_ other: SessionStats) {
+    public mutating func merge(_ other: Self) {
         tools.merge(other.tools)
         mcp.merge(other.mcp)
         tokens.merge(other.tokens)

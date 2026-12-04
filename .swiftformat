@@ -1,1 +1,10 @@
-# Use SwiftFormat's defaults until shared formatting options are selected.
+# SwiftFormat defaults, aligned with the SwiftLint configuration so that
+# `mise run lint:check` (swiftlint --fix, swiftformat, swiftlint --strict) converges.
+--swiftversion 5.9
+# SwiftLint `trailing_comma` forbids trailing commas in collection literals.
+--disable trailingCommas
+# SwiftLint `number_separator` requires thousands separators from four digits on.
+--decimalgrouping 3,4
+# SwiftLint `opening_brace` keeps the brace on the statement line.
+# SwiftLint `vertical_whitespace_between_cases` owns blank lines between cases.
+--disable wrapMultilineStatementBraces,consistentSwitchCaseSpacing

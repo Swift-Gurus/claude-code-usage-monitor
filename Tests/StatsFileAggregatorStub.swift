@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: StatsFileAggregatorStub
@@ -10,7 +10,7 @@ import Foundation
 struct StatsFileAggregatorStub: StatsFileAggregating {
     let statsByDay: [String: SessionStats]
 
-    func aggregate(files: Set<StatsSessionFile>) async -> [String: SessionStats] {
+    func aggregate(files _: Set<StatsSessionFile>) -> [String: SessionStats] {
         statsByDay
     }
 }

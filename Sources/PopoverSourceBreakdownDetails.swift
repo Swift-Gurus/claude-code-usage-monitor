@@ -12,15 +12,13 @@ struct PopoverSourceBreakdownDetails: View {
         }
     }
 
-    @ViewBuilder
-    private var subagentsSectionIfNeeded: some View {
+    @ViewBuilder private var subagentsSectionIfNeeded: some View {
         if !source.subagentsByModel.isEmpty {
             PopoverSubagentsSection(subagentsByModel: source.subagentsByModel)
         }
     }
 
-    @ViewBuilder
-    private var projectsSectionIfNeeded: some View {
+    @ViewBuilder private var projectsSectionIfNeeded: some View {
         if !source.byProject.isEmpty {
             PopoverProjectsSection(projects: source.byProject.sortedByDescendingCost)
         }

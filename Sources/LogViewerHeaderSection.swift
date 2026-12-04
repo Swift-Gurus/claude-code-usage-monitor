@@ -33,11 +33,18 @@ struct LogViewerHeaderSection: View {
 
     private var headerRow: some View {
         LogViewerHeaderView(
-            title: title, isConnected: isConnected,
-            showTaskPanel: $showTaskPanel, hasTasks: hasTasks,
-            showStatsPanel: $showStatsPanel, hasStats: hasStats,
-            canStop: canStop, navFont: navFont, titleFont: titleFont,
-            onDismiss: onDismiss, onStop: onStop, onOpenFile: onOpenFile
+            title: title,
+            isConnected: isConnected,
+            showTaskPanel: $showTaskPanel,
+            hasTasks: hasTasks,
+            showStatsPanel: $showStatsPanel,
+            hasStats: hasStats,
+            canStop: canStop,
+            navFont: navFont,
+            titleFont: titleFont,
+            onDismiss: onDismiss,
+            onStop: onStop,
+            onOpenFile: onOpenFile
         )
         .padding(.vertical, 8)
     }
@@ -45,9 +52,17 @@ struct LogViewerHeaderSection: View {
 
 #Preview {
     LogViewerHeaderSection(
-        title: "Preview Session", isConnected: true, showTaskPanel: .constant(true),
-        hasTasks: true, showStatsPanel: .constant(false), hasStats: true,
-        canStop: true, navFont: .caption, titleFont: .headline,
-        onDismiss: {}, onStop: {}, onOpenFile: {}
+        title: "Preview Session",
+        isConnected: true,
+        showTaskPanel: .constant(true),
+        hasTasks: true,
+        showStatsPanel: .constant(false),
+        hasStats: true,
+        canStop: true,
+        navFont: .caption,
+        titleFont: .headline,
+        onDismiss: {},
+        onStop: {},
+        onOpenFile: {}
     )
 }

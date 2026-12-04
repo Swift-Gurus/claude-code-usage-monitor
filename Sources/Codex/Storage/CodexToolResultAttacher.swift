@@ -8,7 +8,7 @@ import Foundation
 struct CodexToolResultAttacher: CodexToolResultAttaching {
     private let messageRebuilder: CodexToolResultMessageRebuilding
 
-    init(messageRebuilder: CodexToolResultMessageRebuilding = CodexToolResultMessageRebuilder()) {
+    init(messageRebuilder: CodexToolResultMessageRebuilding) {
         self.messageRebuilder = messageRebuilder
     }
 

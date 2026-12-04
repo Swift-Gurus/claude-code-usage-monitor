@@ -10,17 +10,18 @@ struct CodexRolloutReader: CodexTimestampedRolloutReading {
     private let dateParser: CodexDateParsing
 
     init(
-        lineDecoder: CodexJSONLDecoding = CodexJSONLFileDecoder(),
-        dateParser: CodexDateParsing = CodexDateParser()
+        lineDecoder: CodexJSONLDecoding,
+        dateParser: CodexDateParsing
     ) {
         self.lineDecoder = lineDecoder
         self.dateParser = dateParser
     }
 
     func readRollouts(at url: URL) -> [CodexTimestampedRollout] {
-        lineDecoder.decodeLines(at: url, as: CodexRolloutLine.self).enumerated().compactMap {
-            offset, line in
-            guard let payload = line.payload else { return nil }
+        lineDecoder.decodeLines(at: url, as: CodexRolloutLine.self).enumerated().compactMap { offset, line in
+            guard let payload = line.payload else {
+                return nil
+            }
             return CodexTimestampedRollout(
                 type: line.type,
                 payload: payload,

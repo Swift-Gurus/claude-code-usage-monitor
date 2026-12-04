@@ -13,7 +13,9 @@ final class CodexMCPCompletionTracker: CodexMCPCompletionTracking {
     }
 
     func consumeReservation(for toolName: String) -> Bool {
-        guard let count = countsByToolName[toolName], count > 0 else { return false }
+        guard let count = countsByToolName[toolName], count > 0 else {
+            return false
+        }
         countsByToolName[toolName] = count - 1
         return true
     }

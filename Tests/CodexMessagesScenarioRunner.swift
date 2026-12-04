@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: CodexMessagesScenarioRunner
@@ -11,8 +11,8 @@ struct CodexMessagesScenarioRunner: CodexMessagesScenarioRunning {
     private let parser: LogMessageParsing
 
     init(
-        fixtureProvider: JSONLFixtureProviding = TemporaryJSONLFixtureProvider(),
-        parser: LogMessageParsing = CodexLogParser()
+        fixtureProvider: JSONLFixtureProviding,
+        parser: LogMessageParsing
     ) {
         self.fixtureProvider = fixtureProvider
         self.parser = parser

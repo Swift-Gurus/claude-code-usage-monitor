@@ -1,6 +1,6 @@
+@testable import ClaudeUsageBarLib
 import Foundation
 import Testing
-@testable import ClaudeUsageBarLib
 
 /**
  solid-name: LogViewerStatsPanelTests

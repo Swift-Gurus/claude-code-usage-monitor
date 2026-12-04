@@ -23,5 +23,5 @@ struct BackButton: View {
 }
 
 #Preview {
-    BackButton(font: .caption, action: {})
+    BackButton(font: .caption) {}
 }

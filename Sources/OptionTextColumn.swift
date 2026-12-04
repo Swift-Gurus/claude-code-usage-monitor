@@ -22,9 +22,10 @@ struct OptionTextColumn: View {
             .foregroundStyle(.primary)
     }
 
-    @ViewBuilder
-    private var descriptionIfPresent: some View {
-        if !description.isEmpty { descriptionText }
+    @ViewBuilder private var descriptionIfPresent: some View {
+        if !description.isEmpty {
+            descriptionText
+        }
     }
 
     private var descriptionText: some View {

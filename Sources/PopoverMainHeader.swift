@@ -25,5 +25,5 @@ struct PopoverMainHeader: View {
 }
 
 #Preview {
-    PopoverMainHeader(onOpenSettings: {})
+    PopoverMainHeader {}
 }

@@ -15,6 +15,6 @@ struct PromptCardView: View {
 
     private var styledContent: some View {
         PromptView(tc: tc, bridge: bridge)
-            .materialCard()
+            .materialCard(cornerRadius: 12, shadowRadius: 8)
     }
 }

@@ -11,5 +11,6 @@ protocol MessageStateProviding: Observable {
     var isLoading: Bool { get }
     var pendingPrompt: LogToolCall? { get }
     var fileURL: URL { get }
+
     func roleLabel(_ msg: LogMessage) -> String
 }

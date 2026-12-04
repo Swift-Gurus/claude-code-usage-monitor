@@ -11,9 +11,9 @@ struct CodexEventContentNormalizer: CodexEventContentNormalizing {
     private let eventRenderer: CodexRolloutEventRendering
 
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        toolResultFormatter: CodexToolResultFormatting = CodexToolResultFormatter(),
-        eventRenderer: CodexRolloutEventRendering = CodexRolloutEventRenderer()
+        textNormalizer: OptionalTextNormalizing,
+        toolResultFormatter: CodexToolResultFormatting,
+        eventRenderer: CodexRolloutEventRendering
     ) {
         self.textNormalizer = textNormalizer
         self.toolResultFormatter = toolResultFormatter
@@ -24,7 +24,7 @@ struct CodexEventContentNormalizer: CodexEventContentNormalizing {
         textNormalizer.normalize(value)
     }
 
-    func toolResult(from rawValue: String?, decodedObject: [String: Any]?) -> String? {
+    func toolResult(from rawValue: String?, decodedObject: JSONObject?) -> String? {
         toolResultFormatter.format(rawValue: rawValue, decodedObject: decodedObject)
     }
 

@@ -9,12 +9,16 @@ struct CodexRolloutEventRenderer: CodexRolloutEventRendering {
     private let textNormalizer: OptionalTextNormalizing
     private let textContentResolver: CodexTextContentResolving
 
+    private let ignoredEventTypes: Set<String>
+
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        textContentResolver: CodexTextContentResolving = CodexTextContentResolver()
+        textNormalizer: OptionalTextNormalizing,
+        textContentResolver: CodexTextContentResolving,
+        ignoredEventTypes: Set<String>
     ) {
         self.textNormalizer = textNormalizer
         self.textContentResolver = textContentResolver
+        self.ignoredEventTypes = ignoredEventTypes
     }
 
     func resultText(from payload: CodexRolloutPayload) -> String? {
@@ -27,8 +31,8 @@ struct CodexRolloutEventRenderer: CodexRolloutEventRendering {
         if let standardError = textNormalizer.normalize(payload.stderr) {
             parts.append(standardError)
         }
-        if let success = payload.success {
-            parts.append(success ? "status: completed" : "status: failed")
+        if let status = payload.success.statusLine {
+            parts.append(status)
         }
         let joined = parts.joined(separator: "\n\n")
         return joined.isEmpty ? nil : joined
@@ -39,7 +43,9 @@ struct CodexRolloutEventRenderer: CodexRolloutEventRendering {
     }
 
     func genericText(from payload: CodexRolloutPayload) -> String? {
-        guard let eventType = payload.type, !ignoredEventTypes.contains(eventType) else { return nil }
+        guard let eventType = payload.type, !ignoredEventTypes.contains(eventType) else {
+            return nil
+        }
         let parts = [
             payload.message,
             textContentResolver.text(from: payload.output),
@@ -51,18 +57,5 @@ struct CodexRolloutEventRenderer: CodexRolloutEventRendering {
         return parts.isEmpty
             ? eventType
             : eventType + "\n" + parts.joined(separator: "\n\n")
-    }
-
-    private var ignoredEventTypes: Set<String> {
-        [
-            "agent_message",
-            "exec_command_end",
-            "patch_apply_end",
-            "task_complete",
-            "task_started",
-            "thread_name_updated",
-            "token_count",
-            "user_message"
-        ]
     }
 }

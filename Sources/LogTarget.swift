@@ -1,21 +1,30 @@
 public enum LogTarget: Equatable {
+    case codexSession(CodexSession)
     case parent
     case subagent(SubagentInfo)
-    case codexSession(CodexSession)
 
     /// True for `.parent`, false otherwise. Centralizes the parent-check so callers
     /// don't need to pattern-match on the concrete case.
     public var isParent: Bool {
-        if case .parent = self { return true }
+        if case .parent = self {
+            return true
+        }
         return false
     }
 
-    public static func == (lhs: LogTarget, rhs: LogTarget) -> Bool {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case (.parent, .parent): return true
-        case (.subagent(let a), .subagent(let b)): return a.agentID == b.agentID
-        case (.codexSession(let a), .codexSession(let b)): return a.threadID == b.threadID
-        default: return false
+        case (.parent, .parent):
+            true
+
+        case let (.subagent(a), .subagent(b)):
+            a.agentID == b.agentID
+
+        case let (.codexSession(a), .codexSession(b)):
+            a.threadID == b.threadID
+
+        default:
+            false
         }
     }
 
@@ -23,9 +32,14 @@ public enum LogTarget: Equatable {
     /// since a bare LogTarget has no agent context of its own.
     public func displayTitle(agentName: String) -> String {
         switch self {
-        case .parent: return agentName
-        case .subagent(let sub): return sub.model
-        case .codexSession(let session): return session.title.isEmpty ? session.model : session.title
+        case .parent:
+            agentName
+
+        case let .subagent(sub):
+            sub.model
+
+        case let .codexSession(session):
+            session.title.isEmpty ? session.model : session.title
         }
     }
 }

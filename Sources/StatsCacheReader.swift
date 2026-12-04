@@ -15,7 +15,14 @@ protocol StatsCacheReading: Sendable {
  solid-description: Reads cached Claude usage statistics for account dashboards and usage summaries.
  */
 struct StatsCacheReader: StatsCacheReading {
+    private let parser: StatsCacheParser
+
+    init(parser: StatsCacheParser) {
+        self.parser = parser
+    }
+
     func read(claudeDirectory: String) -> StatsCache? {
-        StatsCache.load(claudeDir: claudeDirectory)
+        let url = URL(fileURLWithPath: claudeDirectory).appendingPathComponent("stats-cache.json")
+        return (try? Data(contentsOf: url)).flatMap { parser.parse($0) }
     }
 }

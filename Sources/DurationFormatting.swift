@@ -15,10 +15,6 @@ protocol DurationFormatting {
  solid-description: Formats a time interval into a duration string.
  */
 struct DefaultDurationFormatter: DurationFormatting {
-    func format(_ seconds: TimeInterval) -> String {
-        Self.formatter.string(from: seconds) ?? "\(Int(seconds / 60))m"
-    }
-
     private static let formatter: DateComponentsFormatter = {
         let f = DateComponentsFormatter()
         f.allowedUnits = [.day, .hour, .minute]
@@ -26,4 +22,8 @@ struct DefaultDurationFormatter: DurationFormatting {
         f.maximumUnitCount = 2
         return f
     }()
+
+    func format(_ seconds: TimeInterval) -> String {
+        Self.formatter.string(from: seconds) ?? "\(Int(seconds / 60))m"
+    }
 }

@@ -9,18 +9,10 @@ import SwiftUI
 struct StatsPageView<DS: StatsPageState & StatsPageActions>: View {
     let data: UsageData
     let settings: AppSettings
-    @State var dataSource: DS
+    @State private var dataSource: DS
     let onDismiss: () -> Void
 
     @State private var period: StatusBarPeriod
-
-    init(data: UsageData, settings: AppSettings, dataSource: DS, initialPeriod: StatusBarPeriod, onDismiss: @escaping () -> Void) {
-        self.data = data
-        self.settings = settings
-        _dataSource = State(initialValue: dataSource)
-        self.onDismiss = onDismiss
-        _period = State(initialValue: initialPeriod)
-    }
 
     private var periodStats: PeriodStats {
         selectByPeriod(period, day: data.day, week: data.week, month: data.month)
@@ -35,20 +27,29 @@ struct StatsPageView<DS: StatsPageState & StatsPageActions>: View {
             title: "\(period.label) Stats", settings: settings, openFileHelp: "", onDismiss: onDismiss, onOpenFile: nil
         ) {
             StatsPageContent(
-                period: $period, periodStats: periodStats,
-                sessionStats: sessionStats, isLoading: dataSource.isLoading
+                period: $period,
+                periodStats: periodStats,
+                sessionStats: sessionStats,
+                isLoading: dataSource.isLoading
             )
         }
         .task { dataSource.reload() }
+    }
+
+    init(data: UsageData, settings: AppSettings, dataSource: DS, initialPeriod: StatusBarPeriod, onDismiss: @escaping () -> Void) {
+        self.data = data
+        self.settings = settings
+        _dataSource = State(initialValue: dataSource)
+        self.onDismiss = onDismiss
+        _period = State(initialValue: initialPeriod)
     }
 }
 
 #Preview {
     StatsPageView(
-        data: UsageData(),
+        data: UsageDataFactory().makeUsageData(),
         settings: AppSettings(),
         dataSource: PreviewStatsPageDataSource(),
-        initialPeriod: .day,
-        onDismiss: {}
-    )
+        initialPeriod: .day
+    ) {}
 }

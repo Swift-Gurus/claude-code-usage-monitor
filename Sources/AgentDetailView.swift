@@ -18,8 +18,7 @@ struct AgentDetailView: View {
         .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 4))
     }
 
-    @ViewBuilder
-    private var typeIfPresent: some View {
+    @ViewBuilder private var typeIfPresent: some View {
         if !data.subagentType.isEmpty {
             Text("type: \(data.subagentType)")
                 .font(.system(size: 10, weight: .medium))
@@ -27,8 +26,7 @@ struct AgentDetailView: View {
         }
     }
 
-    @ViewBuilder
-    private var promptIfPresent: some View {
+    @ViewBuilder private var promptIfPresent: some View {
         if !data.prompt.isEmpty {
             MonoTextView(text: data.prompt)
         }

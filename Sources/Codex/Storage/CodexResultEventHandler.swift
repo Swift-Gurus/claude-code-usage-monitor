@@ -10,8 +10,8 @@ struct CodexResultEventHandler: CodexEventHandling {
     private let resultAttacher: CodexToolResultAttaching
 
     init(
-        contentNormalizer: CodexEventContentNormalizing = CodexEventContentNormalizer(),
-        resultAttacher: CodexToolResultAttaching = CodexToolResultAttacher()
+        contentNormalizer: CodexEventContentNormalizing,
+        resultAttacher: CodexToolResultAttaching
     ) {
         self.contentNormalizer = contentNormalizer
         self.resultAttacher = resultAttacher

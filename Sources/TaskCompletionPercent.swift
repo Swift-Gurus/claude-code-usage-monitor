@@ -7,7 +7,10 @@ struct TaskCompletionPercent {
     let value: Int
 
     init(completed: Int, total: Int) {
-        guard total > 0 else { value = 0; return }
+        guard total > 0 else {
+            value = 0
+            return
+        }
         value = Int(Double(completed) / Double(total) * 100)
     }
 }

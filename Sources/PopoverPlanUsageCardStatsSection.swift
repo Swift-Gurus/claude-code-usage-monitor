@@ -13,15 +13,13 @@ struct PopoverPlanUsageCardStatsSection: View {
         }
     }
 
-    @ViewBuilder
-    private var costSummaryIfNeeded: some View {
+    @ViewBuilder private var costSummaryIfNeeded: some View {
         if let periodStats {
             PopoverAccountCostSummary(stats: periodStats)
         }
     }
 
-    @ViewBuilder
-    private var tokensIfNeeded: some View {
+    @ViewBuilder private var tokensIfNeeded: some View {
         if let statsCache {
             PopoverPlanUsageTokens(stats: statsCache)
         }

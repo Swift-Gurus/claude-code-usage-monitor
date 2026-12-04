@@ -9,26 +9,49 @@ final class PopoverNavigationState {
     private(set) var statsPagePeriod: StatusBarPeriod?
     var filterAccountID: UUID?
 
-    func openSettings() { showSettings = true }
-    func closeSettings() { showSettings = false }
+    func openSettings() {
+        showSettings = true
+    }
 
-    func select(agent: AgentInfo) { selectedAgent = agent }
-    func dismissAgent() { selectedAgent = nil }
+    func closeSettings() {
+        showSettings = false
+    }
 
-    func select(period: String) { selectedPeriod = period }
-    func dismissPeriod() { selectedPeriod = nil }
+    func select(agent: AgentInfo) {
+        selectedAgent = agent
+    }
+
+    func dismissAgent() {
+        selectedAgent = nil
+    }
+
+    func select(period: String) {
+        selectedPeriod = period
+    }
+
+    func dismissPeriod() {
+        selectedPeriod = nil
+    }
 
     func viewStatsPage(for label: String) {
         statsPagePeriod = periodEnum(for: label)
         selectedPeriod = nil
     }
-    func dismissStatsPage() { statsPagePeriod = nil }
+
+    func dismissStatsPage() {
+        statsPagePeriod = nil
+    }
 
     private func periodEnum(for label: String) -> StatusBarPeriod {
         switch label {
-        case "Week": return .week
-        case "Month": return .month
-        default: return .day
+        case "Week":
+            .week
+
+        case "Month":
+            .month
+
+        default:
+            .day
         }
     }
 }

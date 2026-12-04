@@ -12,7 +12,9 @@ public struct CodexSession: Identifiable {
     public let contextWindow: Int
     public let rateLimits: RateLimits?
 
-    public var id: String { threadID }
+    public var id: String {
+        threadID
+    }
 }
 
 public struct CodexRolloutEvent: Identifiable, Hashable {

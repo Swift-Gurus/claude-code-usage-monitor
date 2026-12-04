@@ -11,7 +11,7 @@ final class DataRefreshCoordinator {
 
     init(
         dataStore: RefreshDataStore,
-        debouncer: RefreshDebouncer = RefreshDebouncer(),
+        debouncer: RefreshDebouncer,
         monitorFactory: @escaping (@escaping () -> Void) -> UsageMonitor
     ) {
         self.dataStore = dataStore

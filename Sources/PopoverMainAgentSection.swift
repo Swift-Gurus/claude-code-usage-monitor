@@ -17,8 +17,11 @@ struct PopoverMainAgentSection<VM: PopoverAgentListViewState & PopoverAgentListV
             PopoverPeriodTable(dayStats: dayStats, weekStats: weekStats, monthStats: monthStats, onSelect: onSelectPeriod)
             Divider()
             PopoverMainAgentListContainer(
-                viewModel: viewModel, rateLimitEvents: rateLimitEvents, statsCaches: statsCaches,
-                colors: colors, onSelectAgent: onSelectAgent
+                viewModel: viewModel,
+                rateLimitEvents: rateLimitEvents,
+                statsCaches: statsCaches,
+                colors: colors,
+                onSelectAgent: onSelectAgent
             )
         }
     }
@@ -26,9 +29,18 @@ struct PopoverMainAgentSection<VM: PopoverAgentListViewState & PopoverAgentListV
 
 #Preview {
     PopoverMainAgentSection(
-        viewModel: PopoverMainViewModel(settings: AppSettings(), agentTracker: AgentTracker(), data: UsageData()),
-        dayStats: PeriodStats(), weekStats: PeriodStats(), monthStats: PeriodStats(),
-        rateLimitEvents: [:], statsCaches: [:], colors: PopoverColors(colorScheme: .light),
-        onSelectPeriod: { _ in }, onSelectAgent: { _ in }
+        viewModel: PopoverMainViewModel(
+            settings: AppSettings(),
+            agentTracker: AgentTrackerFactory().makeTracker(),
+            data: UsageDataFactory().makeUsageData()
+        ),
+        dayStats: PeriodStats(),
+        weekStats: PeriodStats(),
+        monthStats: PeriodStats(),
+        rateLimitEvents: [:],
+        statsCaches: [:],
+        colors: PopoverColors(colorScheme: .light),
+        onSelectPeriod: { _ in },
+        onSelectAgent: { _ in }
     )
 }

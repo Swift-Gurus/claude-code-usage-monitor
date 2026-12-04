@@ -1,26 +1,44 @@
+@testable import ClaudeUsageBarLib
 import Foundation
 import Testing
-@testable import ClaudeUsageBarLib
 
 @Suite("AgentInfo")
 struct AgentInfoTests {
-
     private func makeAgent(
-        pid: Int = 1, model: String = "Opus 4.6", agentName: String = "",
-        contextPercent: Int = 50, contextWindow: Int = 1_000_000,
-        cost: Double = 10.0, linesAdded: Int = 100, linesRemoved: Int = 50,
-        workingDir: String = "/Users/test/project", sessionID: String = "abc",
-        durationMs: Double = 120_000, apiDurationMs: Double = 60_000,
+        pid: Int = 1,
+        model: String = "Opus 4.6",
+        agentName: String = "",
+        contextPercent: Int = 50,
+        contextWindow: Int = 1_000_000,
+        cost: Double = 10.0,
+        linesAdded: Int = 100,
+        linesRemoved: Int = 50,
+        workingDir: String = "/Users/test/project",
+        sessionID: String = "abc",
+        durationMs: Double = 120_000,
+        apiDurationMs: Double = 60_000,
         updatedAt: TimeInterval = Date().timeIntervalSince1970,
-        cpuUsage: Double = 5.0, isIdle: Bool = false, source: AgentSource = .cli
+        cpuUsage: Double = 5.0,
+        isIdle: Bool = false,
+        source: AgentSource = .cli
     ) -> AgentInfo {
         AgentInfo(
-            pid: pid, model: model, agentName: agentName,
-            contextPercent: contextPercent, contextWindow: contextWindow,
-            cost: cost, linesAdded: linesAdded, linesRemoved: linesRemoved,
-            workingDir: workingDir, sessionID: sessionID,
-            durationMs: durationMs, apiDurationMs: apiDurationMs,
-            updatedAt: updatedAt, cpuUsage: cpuUsage, isIdle: isIdle, source: source
+            pid: pid,
+            model: model,
+            agentName: agentName,
+            contextPercent: contextPercent,
+            contextWindow: contextWindow,
+            cost: cost,
+            linesAdded: linesAdded,
+            linesRemoved: linesRemoved,
+            workingDir: workingDir,
+            sessionID: sessionID,
+            durationMs: durationMs,
+            apiDurationMs: apiDurationMs,
+            updatedAt: updatedAt,
+            cpuUsage: cpuUsage,
+            isIdle: isIdle,
+            source: source
         )
     }
 
@@ -69,7 +87,7 @@ struct AgentInfoTests {
     @Test("contextWindowText for 0 returns empty")
     func contextWindowZero() {
         let agent = makeAgent(contextWindow: 0)
-        #expect(agent.contextWindowText == "")
+        #expect(agent.contextWindowText.isEmpty)
     }
 
     // MARK: - durationText
@@ -97,12 +115,12 @@ struct AgentInfoTests {
     @Test("idleText empty when recently updated")
     func idleTextRecent() {
         let agent = makeAgent(updatedAt: Date().timeIntervalSince1970)
-        #expect(agent.idleText == "")
+        #expect(agent.idleText.isEmpty)
     }
 
     @Test("idleText shows minutes when idle")
     func idleTextMinutes() {
-        let agent = makeAgent(updatedAt: Date().timeIntervalSince1970 - 3600) // exactly 60 min ago
+        let agent = makeAgent(updatedAt: Date().timeIntervalSince1970 - 3_600) // exactly 60 min ago
         #expect(agent.idleText == "1h 0m idle")
     }
 

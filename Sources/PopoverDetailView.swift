@@ -11,15 +11,23 @@ struct PopoverDetailView: View {
 
     var body: some View {
         PopoverDetailContent(
-            label: label, stats: stats, settings: settings, filterAccountID: $filterAccountID,
-            onBack: onBack, onViewStatsPage: onViewStatsPage
+            label: label,
+            stats: stats,
+            settings: settings,
+            filterAccountID: $filterAccountID,
+            onBack: onBack,
+            onViewStatsPage: onViewStatsPage
         )
     }
 }
 
 #Preview {
     PopoverDetailView(
-        label: "Today", stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100),
-        settings: AppSettings(), filterAccountID: .constant(nil), onBack: {}, onViewStatsPage: {}
+        label: "Today",
+        stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100),
+        settings: AppSettings(),
+        filterAccountID: .constant(nil),
+        onBack: {},
+        onViewStatsPage: {}
     )
 }

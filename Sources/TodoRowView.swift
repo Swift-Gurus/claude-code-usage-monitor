@@ -30,17 +30,27 @@ struct TodoRowView: View {
 
     private var iconName: String {
         switch item.status {
-        case "completed": return "checkmark.circle.fill"
-        case "in_progress": return "circle.dotted.circle"
-        default: return "circle"
+        case "completed":
+            "checkmark.circle.fill"
+
+        case "in_progress":
+            "circle.dotted.circle"
+
+        default:
+            "circle"
         }
     }
 
     private var iconColor: Color {
         switch item.status {
-        case "completed": return .green
-        case "in_progress": return .orange
-        default: return .secondary
+        case "completed":
+            .green
+
+        case "in_progress":
+            .orange
+
+        default:
+            .secondary
         }
     }
 }

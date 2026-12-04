@@ -21,10 +21,10 @@ struct StatsSessionResolver: StatsSessionResolving {
     private let bareChildFileLocator: StatsBareChildFileLocating
 
     init(
-        fileSystem: FileSystemProviding = FileManager.default,
-        pathEncoder: SessionPathEncoding = SessionPathEncoderAdapter(),
-        directoryLocator: DirectoryLocating = DefaultDirectoryLocator(),
-        bareChildFileLocator: StatsBareChildFileLocating = DefaultStatsBareChildFileLocator()
+        fileSystem: FileSystemProviding,
+        pathEncoder: SessionPathEncoding,
+        directoryLocator: DirectoryLocating,
+        bareChildFileLocator: StatsBareChildFileLocating
     ) {
         self.fileSystem = fileSystem
         self.pathEncoder = pathEncoder
@@ -33,7 +33,9 @@ struct StatsSessionResolver: StatsSessionResolving {
     }
 
     func resolveSessionFiles(sessionID: String, workingDir: String, projectsDir: URL) -> [URL] {
-        guard !sessionID.isEmpty else { return [] }
+        guard !sessionID.isEmpty else {
+            return []
+        }
 
         let projectDir = projectsDir.appendingPathComponent(pathEncoder.encodeProjectPath(workingDir))
 
@@ -45,7 +47,7 @@ struct StatsSessionResolver: StatsSessionResolving {
 
     private func subagentFiles(sessionID: String, workingDir: String, projectsDir: URL) -> [URL] {
         directoryLocator.findSubagentDirs(sessionID: sessionID, workingDir: workingDir, projectsDir: projectsDir).flatMap { dir, _ in
-            (try? fileSystem.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil))?
+            (try? fileSystem.contentsOfDirectory(at: dir, includingPropertiesForKeys: []))?
                 .filter { $0.pathExtension == "jsonl" } ?? []
         }
     }

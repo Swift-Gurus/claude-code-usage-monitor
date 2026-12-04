@@ -8,6 +8,11 @@ public struct PopoverAccountGroup: Identifiable {
     let active: [AgentInfo]
     let idle: [AgentInfo]
 
-    public var id: UUID { accountID }
-    var totalCount: Int { active.count + idle.count }
+    public var id: UUID {
+        accountID
+    }
+
+    var totalCount: Int {
+        active.count + idle.count
+    }
 }

@@ -5,8 +5,10 @@ public protocol DebugLogging {
     func log(_ msg: String, category: String)
 }
 
-extension DebugLogging {
-    public func log(_ msg: String) { log(msg, category: "General") }
+public extension DebugLogging {
+    func log(_ msg: String) {
+        log(msg, category: "General")
+    }
 }
 
 /// File-based debug logger. Disabled by default.
@@ -20,11 +22,13 @@ public final class FileDebugLogger: DebugLogging {
     }
 
     public func log(_ msg: String, category: String = "General") {
-        guard isEnabled else { return }
+        guard isEnabled else {
+            return
+        }
         let line = "[\(Date())] [\(category)] \(msg)\n"
         if let handle = FileHandle(forWritingAtPath: path) {
             handle.seekToEndOfFile()
-            handle.write(line.data(using: .utf8)!)
+            handle.write(Data(line.utf8))
             handle.closeFile()
         } else {
             FileManager.default.createFile(atPath: path, contents: line.data(using: .utf8))
@@ -35,5 +39,5 @@ public final class FileDebugLogger: DebugLogging {
 /// No-op logger for when logging isn't needed.
 public struct NullLogger: DebugLogging {
     public init() {}
-    public func log(_ msg: String, category: String) {}
+    public func log(_: String, category _: String) {}
 }

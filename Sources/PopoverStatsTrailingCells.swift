@@ -9,8 +9,13 @@ struct PopoverStatsTrailingCells: View {
     var body: some View {
         HStack(spacing: 0) {
             LinesDeltaView(
-                added: stats.linesAdded, removed: stats.linesRemoved, addedColor: .green, removedColor: .red,
-                spacing: 0, addedMinWidth: 46, removedMinWidth: 40
+                added: stats.linesAdded,
+                removed: stats.linesRemoved,
+                addedColor: .green,
+                removedColor: .red,
+                spacing: 0,
+                addedMinWidth: 46,
+                removedMinWidth: 40
             )
             PopoverCostCell(cost: stats.cost, font: costFont, weight: costWeight)
         }

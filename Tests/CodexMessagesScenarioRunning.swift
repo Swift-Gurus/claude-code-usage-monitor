@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: CodexMessagesScenarioRunning

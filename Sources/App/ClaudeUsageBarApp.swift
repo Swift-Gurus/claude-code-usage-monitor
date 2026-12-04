@@ -4,9 +4,9 @@ import SwiftUI
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var dependencies: AppDependencies!
+    private var dependencies: AppDependencies?
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
+    func applicationDidFinishLaunching(_: Notification) {
         NSApp.setActivationPolicy(.accessory)
         // Menu bar accessory apps have no visible menu bar. Removing the main menu
         // prevents a macOS crash triggered when accessibility tools inspect the
@@ -15,19 +15,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Deferred one run-loop tick so SwiftUI finishes its own menu setup first.
         DispatchQueue.main.async { NSApp.mainMenu = nil }
 
-        let dependencies = AppAssembler().assemble()
-        self.dependencies = dependencies
+        let assembled = AppAssembler().assemble()
+        dependencies = assembled
 
-        dependencies.uiController.setup()
-        dependencies.refreshCoordinator.startMonitoring(onTick: dependencies.refreshTitle)
-        dependencies.refreshTitle()
-        dependencies.settingsObserver.start()
+        assembled.uiController.setup()
+        assembled.refreshCoordinator.startMonitoring(onTick: assembled.refreshTitle)
+        assembled.refreshTitle()
+        assembled.settingsObserver.start()
     }
 }
 
 @main
 struct ClaudeUsageBarApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @NSApplicationDelegateAdaptor(AppDelegate.self)
+    var delegate
 
     var body: some Scene {
         Settings {}

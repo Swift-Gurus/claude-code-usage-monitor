@@ -15,8 +15,11 @@ struct MessageListContent: View {
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 10) {
             MessageListItems(
-                displayedMessages: displayedMessages, roleLabel: roleLabel, expandThinking: expandThinking,
-                expandTools: expandTools, toolResultLookup: toolResultLookup
+                displayedMessages: displayedMessages,
+                roleLabel: roleLabel,
+                expandThinking: expandThinking,
+                expandTools: expandTools,
+                toolResultLookup: toolResultLookup
             )
         }
     }
@@ -24,7 +27,10 @@ struct MessageListContent: View {
 
 #Preview {
     MessageListContent(
-        displayedMessages: [], roleLabel: { _ in "" }, expandThinking: false,
-        expandTools: false, toolResultLookup: [:]
+        displayedMessages: [],
+        roleLabel: { _ in "" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:]
     )
 }

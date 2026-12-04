@@ -11,9 +11,9 @@ struct CodexMCPResultFormatter: CodexMCPResultFormatting {
     private let durationFormatter: CodexEventDurationFormatting
 
     init(
-        successFormatter: CodexMCPSuccessFormatting = CodexMCPSuccessFormatter(),
-        failureFormatter: CodexMCPFailureFormatting = CodexMCPFailureFormatter(),
-        durationFormatter: CodexEventDurationFormatting = CodexEventDurationFormatter()
+        successFormatter: CodexMCPSuccessFormatting,
+        failureFormatter: CodexMCPFailureFormatting,
+        durationFormatter: CodexEventDurationFormatting
     ) {
         self.successFormatter = successFormatter
         self.failureFormatter = failureFormatter

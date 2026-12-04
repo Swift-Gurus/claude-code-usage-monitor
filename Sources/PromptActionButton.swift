@@ -29,6 +29,6 @@ struct PromptActionButton: View {
 }
 
 #Preview {
-    PromptActionButton(title: "Allow", tint: .green, action: {})
+    PromptActionButton(title: "Allow", tint: .green) {}
         .padding()
 }

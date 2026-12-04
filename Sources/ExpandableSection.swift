@@ -7,15 +7,6 @@ struct ExpandableSection<Content: View, Label: View>: View {
     @ViewBuilder let content: () -> Content
     @ViewBuilder let label: () -> Label
 
-    init(expanded: Bool, tintColor: Color,
-         @ViewBuilder content: @escaping () -> Content,
-         @ViewBuilder label: @escaping () -> Label) {
-        self._isExpanded = State(initialValue: expanded)
-        self.tintColor = tintColor
-        self.content = content
-        self.label = label
-    }
-
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
             content()
@@ -23,6 +14,18 @@ struct ExpandableSection<Content: View, Label: View>: View {
             label()
         }
         .tint(tintColor)
+    }
+
+    init(
+        expanded: Bool,
+        tintColor: Color,
+        @ViewBuilder content: @escaping () -> Content,
+        @ViewBuilder label: @escaping () -> Label
+    ) {
+        _isExpanded = State(initialValue: expanded)
+        self.tintColor = tintColor
+        self.content = content
+        self.label = label
     }
 }
 

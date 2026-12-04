@@ -18,6 +18,6 @@ struct TaskChecklistView: View {
 #Preview {
     TaskChecklistView(tasks: [
         TaskListItem(id: "1", content: "Completed task", status: "completed", activeForm: ""),
-        TaskListItem(id: "2", content: "Pending task", status: "pending", activeForm: ""),
+        TaskListItem(id: "2", content: "Pending task", status: "pending", activeForm: "")
     ])
 }

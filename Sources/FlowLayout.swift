@@ -10,18 +10,20 @@ public struct FlowLayout: Layout {
         self.maxLines = maxLines
     }
 
-    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
         let rows = computeRows(proposal: proposal, subviews: subviews)
         var height: CGFloat = 0
         for (i, row) in rows.enumerated() {
             let rowHeight = row.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0
             height += rowHeight
-            if i < rows.count - 1 { height += spacing }
+            if i < rows.count - 1 {
+                height += spacing
+            }
         }
         return CGSize(width: proposal.width ?? 0, height: height)
     }
 
-    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
         let rows = computeRows(proposal: proposal, subviews: subviews)
         var y = bounds.minY
         for row in rows {
@@ -37,21 +39,6 @@ public struct FlowLayout: Layout {
     }
 
     private func computeRows(proposal: ProposedViewSize, subviews: Subviews) -> [[LayoutSubview]] {
-        let maxWidth = proposal.width ?? .infinity
-        var rows: [[LayoutSubview]] = [[]]
-        var rowWidth: CGFloat = 0
-
-        for subview in subviews {
-            guard rows.count <= maxLines else { break }
-            let size = subview.sizeThatFits(.unspecified)
-            if rowWidth + size.width > maxWidth, !rows[rows.count - 1].isEmpty {
-                if rows.count >= maxLines { break }
-                rows.append([])
-                rowWidth = 0
-            }
-            rows[rows.count - 1].append(subview)
-            rowWidth += size.width + spacing
-        }
-        return rows
+        FlowRowPacker(spacing: spacing, maxLines: maxLines).rows(proposal: proposal, subviews: subviews)
     }
 }

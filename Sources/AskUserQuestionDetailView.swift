@@ -20,9 +20,14 @@ struct AskUserQuestionDetailView: View {
 
 #Preview {
     AskUserQuestionDetailView(data: AskUserQuestionToolData(questions: [
-        ToolQuestion(question: "Pick one", header: "Choice", options: [
-            ToolQuestionOption(label: "A", description: "First"),
-            ToolQuestionOption(label: "B", description: "Second"),
-        ], multiSelect: false)
+        ToolQuestion(
+            question: "Pick one",
+            header: "Choice",
+            options: [
+                ToolQuestionOption(label: "A", description: "First"),
+                ToolQuestionOption(label: "B", description: "Second")
+            ],
+            multiSelect: false
+        )
     ]))
 }

@@ -17,19 +17,35 @@ struct LogViewerHeaderSubview: View {
 
     var body: some View {
         LogViewerHeaderSection(
-            title: title, isConnected: isConnected, showTaskPanel: $showTaskPanel,
-            hasTasks: hasTasks, showStatsPanel: $showStatsPanel, hasStats: hasStats,
-            canStop: canStop, navFont: navFont, titleFont: titleFont,
-            onDismiss: onDismiss, onStop: onStop, onOpenFile: onOpenFile
+            title: title,
+            isConnected: isConnected,
+            showTaskPanel: $showTaskPanel,
+            hasTasks: hasTasks,
+            showStatsPanel: $showStatsPanel,
+            hasStats: hasStats,
+            canStop: canStop,
+            navFont: navFont,
+            titleFont: titleFont,
+            onDismiss: onDismiss,
+            onStop: onStop,
+            onOpenFile: onOpenFile
         )
     }
 }
 
 #Preview {
     LogViewerHeaderSubview(
-        title: "Preview", isConnected: true, showTaskPanel: .constant(true),
-        hasTasks: true, showStatsPanel: .constant(false), hasStats: true,
-        canStop: true, navFont: .caption, titleFont: .headline,
-        onDismiss: {}, onStop: {}, onOpenFile: {}
+        title: "Preview",
+        isConnected: true,
+        showTaskPanel: .constant(true),
+        hasTasks: true,
+        showStatsPanel: .constant(false),
+        hasStats: true,
+        canStop: true,
+        navFont: .caption,
+        titleFont: .headline,
+        onDismiss: {},
+        onStop: {},
+        onOpenFile: {}
     )
 }

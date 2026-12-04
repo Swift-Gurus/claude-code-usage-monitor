@@ -2,8 +2,13 @@
 /// day/week/month selection don't each repeat the same switch.
 func selectByPeriod<T>(_ period: StatusBarPeriod, day: T, week: T, month: T) -> T {
     switch period {
-    case .day: return day
-    case .week: return week
-    case .month: return month
+    case .day:
+        day
+
+    case .week:
+        week
+
+    case .month:
+        month
     }
 }

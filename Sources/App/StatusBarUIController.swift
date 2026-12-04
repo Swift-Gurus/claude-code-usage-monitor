@@ -27,7 +27,8 @@ final class StatusBarUIController<Content: View, Presenter: RootViewPresenting>:
         statusItem.updateTitle(title)
     }
 
-    @objc func toggleUI() {
+    @objc
+    func toggleUI() {
         presenter.toggle { [weak self] in
             self?.openRefreshTrigger.fire()
         }

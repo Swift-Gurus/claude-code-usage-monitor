@@ -5,9 +5,11 @@ struct RateLimitRowDisplay {
     let resetsInLabel: String
 
     init?(window: RateLimitWindow?, label: String) {
-        guard let window, let percent = window.usedPercentage else { return nil }
+        guard let window, let usedPercent = window.usedPercentage else {
+            return nil
+        }
         self.label = label
-        self.percent = percent
-        self.resetsInLabel = window.resetsInText.map { "resets \($0)" } ?? ""
+        percent = usedPercent
+        resetsInLabel = window.resetsInText.map { "resets \($0)" } ?? ""
     }
 }

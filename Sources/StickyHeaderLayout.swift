@@ -15,6 +15,8 @@ struct StickyHeaderLayout<Header: View, LogContent: View, TaskPanel: View>: View
 #Preview {
     StickyHeaderLayout(
         showTaskPanel: true,
-        header: { Text("Header") }, logContent: { Text("Log") }, taskPanel: { Text("Tasks") }
+        header: { Text("Header") },
+        logContent: { Text("Log") },
+        taskPanel: { Text("Tasks") }
     )
 }

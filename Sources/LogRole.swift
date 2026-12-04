@@ -1,14 +1,21 @@
 import SwiftUI
 
 public enum LogRole {
-    case user, assistant, system
+    case assistant
+    case system
+    case user
 
     /// Indicator-dot color used in the log viewer's message headers.
     var dotColor: Color {
         switch self {
-        case .user: return .green
-        case .assistant: return .blue
-        case .system: return .orange
+        case .user:
+            .green
+
+        case .assistant:
+            .blue
+
+        case .system:
+            .orange
         }
     }
 }

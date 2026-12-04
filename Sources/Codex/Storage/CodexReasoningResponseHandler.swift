@@ -10,20 +10,19 @@ struct CodexReasoningResponseHandler: CodexResponseItemHandling {
     private let duplicateChecker: CodexReasoningDuplicateChecking
 
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        duplicateChecker: CodexReasoningDuplicateChecking = CodexReasoningDuplicateChecker()
+        textNormalizer: OptionalTextNormalizing,
+        duplicateChecker: CodexReasoningDuplicateChecking
     ) {
         self.textNormalizer = textNormalizer
         self.duplicateChecker = duplicateChecker
     }
 
     func handle(_ rollout: CodexTimestampedRollout, state: CodexLogParseState) {
-        let summary = (rollout.payload.summary ?? [])
+        let summary = rollout.payload.summary
             .compactMap(\.text)
             .compactMap(textNormalizer.normalize)
             .joined(separator: "\n")
-        guard !summary.isEmpty else { return }
-        guard !duplicateChecker.isDuplicate(
+        guard !summary.isEmpty, !duplicateChecker.isDuplicate(
             text: summary,
             timestamp: rollout.timestamp,
             messages: state.messages.parsedMessages

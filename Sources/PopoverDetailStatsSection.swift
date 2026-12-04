@@ -15,5 +15,5 @@ struct PopoverDetailStatsSection: View {
 }
 
 #Preview {
-    PopoverDetailStatsSection(stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100), onViewStatsPage: {})
+    PopoverDetailStatsSection(stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100)) {}
 }

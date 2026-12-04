@@ -22,6 +22,6 @@ struct QuestionOptionsListContent: View {
 #Preview {
     QuestionOptionsListContent(
         options: [ToolQuestionOption(label: "Yes", description: ""), ToolQuestionOption(label: "No", description: "")],
-        selectedIndex: 0, onSelect: { _ in }
-    )
+        selectedIndex: 0
+    ) { _ in }
 }

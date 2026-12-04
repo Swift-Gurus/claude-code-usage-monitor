@@ -13,7 +13,7 @@ struct PromptOverlaySection: View {
     var body: some View {
         if canSendInput, let pending = pendingPrompt {
             PromptCardView(tc: pending, bridge: bridge)
-                .dimmedOverlay()
+                .dimmedOverlay(opacity: 0.3)
         }
     }
 }

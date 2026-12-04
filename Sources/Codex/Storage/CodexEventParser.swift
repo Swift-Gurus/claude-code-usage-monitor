@@ -15,13 +15,13 @@ struct CodexEventParser: CodexEventParsing {
     private let genericHandler: CodexEventHandling
 
     init(
-        userHandler: CodexEventHandling = CodexUserEventHandler(),
-        reasoningHandler: CodexEventHandling = CodexReasoningEventHandler(),
-        errorHandler: CodexEventHandling = CodexErrorEventHandler(),
-        tokenHandler: CodexEventHandling = CodexTokenEventHandler(),
-        mcpCompletionHandler: CodexEventHandling = CodexMCPCompletionEventHandler(),
-        resultHandler: CodexEventHandling = CodexResultEventHandler(),
-        genericHandler: CodexEventHandling = CodexGenericEventHandler()
+        userHandler: CodexEventHandling,
+        reasoningHandler: CodexEventHandling,
+        errorHandler: CodexEventHandling,
+        tokenHandler: CodexEventHandling,
+        mcpCompletionHandler: CodexEventHandling,
+        resultHandler: CodexEventHandling,
+        genericHandler: CodexEventHandling
     ) {
         self.userHandler = userHandler
         self.reasoningHandler = reasoningHandler
@@ -36,16 +36,22 @@ struct CodexEventParser: CodexEventParsing {
         switch rollout.payload.type {
         case "user_message":
             userHandler.handle(rollout, state: state)
+
         case "agent_reasoning":
             reasoningHandler.handle(rollout, state: state)
+
         case "error":
             errorHandler.handle(rollout, state: state)
+
         case "token_count":
             tokenHandler.handle(rollout, state: state)
+
         case "mcp_tool_call_end":
             mcpCompletionHandler.handle(rollout, state: state)
+
         case "exec_command_end", "patch_apply_end":
             resultHandler.handle(rollout, state: state)
+
         default:
             genericHandler.handle(rollout, state: state)
         }

@@ -10,8 +10,8 @@ struct CodexToolInvocationHandler: CodexResponseItemHandling {
     private let messageRecorder: CodexToolCallMessageRecording
 
     init(
-        inputResolver: CodexToolInputResolving = CodexToolInputResolver(),
-        messageRecorder: CodexToolCallMessageRecording = CodexToolCallMessageRecorder()
+        inputResolver: CodexToolInputResolving,
+        messageRecorder: CodexToolCallMessageRecording
     ) {
         self.inputResolver = inputResolver
         self.messageRecorder = messageRecorder

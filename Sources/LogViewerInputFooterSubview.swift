@@ -13,5 +13,5 @@ struct LogViewerInputFooterSubview: View {
 }
 
 #Preview {
-    LogViewerInputFooterSubview(inputText: .constant(""), canSendInput: true, pendingPrompt: nil, onSend: {})
+    LogViewerInputFooterSubview(inputText: .constant(""), canSendInput: true, pendingPrompt: nil) {}
 }

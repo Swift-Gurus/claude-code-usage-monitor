@@ -13,30 +13,23 @@ struct AskUserQuestionPromptView: View {
     @State private var selectedOptionIdx: Int = 0
     @State private var promptToolID: String = ""
 
-    private var question: ToolQuestion { data.questions[0] }
-    private var effectiveSelection: Int { promptToolID == toolID ? selectedOptionIdx : 0 }
+    private var question: ToolQuestion {
+        data.questions[0]
+    }
+
+    private var effectiveSelection: Int {
+        promptToolID == toolID ? selectedOptionIdx : 0
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            headerIfPresent
+            QuestionHeaderView(header: question.header)
             questionText
             optionsList
             submitButton
         }
         .padding(10)
         .background(Color.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
-    }
-
-    @ViewBuilder
-    private var headerIfPresent: some View {
-        if !question.header.isEmpty { headerLabel }
-    }
-
-    private var headerLabel: some View {
-        Text(question.header)
-            .font(.caption2)
-            .fontWeight(.semibold)
-            .foregroundStyle(.secondary)
     }
 
     private var questionText: some View {
@@ -54,8 +47,9 @@ struct AskUserQuestionPromptView: View {
 
     private var submitButton: some View {
         PromptActionButton(title: "Submit", tint: .accentColor) {
-            let idx = promptToolID == toolID ? selectedOptionIdx : 0
-            for _ in 0..<idx { bridge?.sendRaw("\u{1b}[B") }
+            for _ in 0 ..< effectiveSelection {
+                bridge?.sendRaw("\u{1b}[B")
+            }
             bridge?.sendRaw("\r")
         }
     }
@@ -64,12 +58,18 @@ struct AskUserQuestionPromptView: View {
 #Preview {
     AskUserQuestionPromptView(
         data: AskUserQuestionToolData(questions: [
-            ToolQuestion(question: "Continue?", header: "Confirm", options: [
-                ToolQuestionOption(label: "Yes", description: ""),
-                ToolQuestionOption(label: "No", description: ""),
-            ], multiSelect: false)
+            ToolQuestion(
+                question: "Continue?",
+                header: "Confirm",
+                options: [
+                    ToolQuestionOption(label: "Yes", description: ""),
+                    ToolQuestionOption(label: "No", description: "")
+                ],
+                multiSelect: false
+            )
         ]),
-        toolID: "1", bridge: nil
+        toolID: "1",
+        bridge: nil
     )
     .padding()
 }

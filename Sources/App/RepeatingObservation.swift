@@ -17,21 +17,25 @@ final class RepeatingObservation<Value> {
         self.onChange = onChange
     }
 
-    deinit {
-        taskBox.withLock { $0?.cancel() }
-    }
-
     func start() {
         withObservationTracking {
             _ = read()
         } onChange: { [weak self] in
-            guard let self else { return }
+            guard let self else {
+                return
+            }
             let newTask = Task { @MainActor [weak self] in
-                guard let self else { return }
+                guard let self else {
+                    return
+                }
                 onChange(read())
                 start()
             }
             taskBox.withLock { $0 = newTask }
         }
+    }
+
+    deinit {
+        taskBox.withLock { $0?.cancel() }
     }
 }

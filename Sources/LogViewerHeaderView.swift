@@ -38,18 +38,31 @@ struct LogViewerHeaderView: View {
 
     private var trailingButtons: some View {
         LogViewerHeaderTrailingButtons(
-            showTaskPanel: $showTaskPanel, hasTasks: hasTasks,
-            showStatsPanel: $showStatsPanel, hasStats: hasStats,
-            canStop: canStop, navFont: navFont, onStop: onStop, onOpenFile: onOpenFile
+            showTaskPanel: $showTaskPanel,
+            hasTasks: hasTasks,
+            showStatsPanel: $showStatsPanel,
+            hasStats: hasStats,
+            canStop: canStop,
+            navFont: navFont,
+            onStop: onStop,
+            onOpenFile: onOpenFile
         )
     }
 }
 
 #Preview {
     LogViewerHeaderView(
-        title: "Preview Session", isConnected: true, showTaskPanel: .constant(true),
-        hasTasks: true, showStatsPanel: .constant(false), hasStats: true,
-        canStop: true, navFont: .caption, titleFont: .headline,
-        onDismiss: {}, onStop: {}, onOpenFile: {}
+        title: "Preview Session",
+        isConnected: true,
+        showTaskPanel: .constant(true),
+        hasTasks: true,
+        showStatsPanel: .constant(false),
+        hasStats: true,
+        canStop: true,
+        navFont: .caption,
+        titleFont: .headline,
+        onDismiss: {},
+        onStop: {},
+        onOpenFile: {}
     )
 }

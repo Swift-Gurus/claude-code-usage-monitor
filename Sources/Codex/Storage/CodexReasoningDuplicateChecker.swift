@@ -10,15 +10,17 @@ struct CodexReasoningDuplicateChecker: CodexReasoningDuplicateChecking {
     private let timestampTolerance: TimeInterval
 
     init(
-        textNormalizer: OptionalTextNormalizing = WhitespaceTextNormalizer(),
-        timestampTolerance: TimeInterval = 1
+        textNormalizer: OptionalTextNormalizing,
+        timestampTolerance: TimeInterval
     ) {
         self.textNormalizer = textNormalizer
         self.timestampTolerance = timestampTolerance
     }
 
     func isDuplicate(text: String, timestamp: Date?, messages: [LogMessage]) -> Bool {
-        guard let timestamp else { return false }
+        guard let timestamp else {
+            return false
+        }
         let nearbyReasoning = messages.compactMap { message -> String? in
             guard let messageTimestamp = message.timestamp,
                   abs(messageTimestamp.timeIntervalSince(timestamp)) <= timestampTolerance

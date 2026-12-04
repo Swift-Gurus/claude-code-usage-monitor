@@ -17,7 +17,7 @@ protocol SessionWorkingDirCollecting {
 struct SessionWorkingDirCollector: SessionWorkingDirCollecting {
     private let fileSystem: FileSystemProviding
 
-    init(fileSystem: FileSystemProviding = FileManager.default) {
+    init(fileSystem: FileSystemProviding) {
         self.fileSystem = fileSystem
     }
 
@@ -27,16 +27,14 @@ struct SessionWorkingDirCollector: SessionWorkingDirCollecting {
         let dateFmt = DateFormatter()
         dateFmt.dateFormat = "yyyy-MM-dd"
 
-        guard let dateDirs = try? fileSystem.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) else {
+        guard let dateDirs = try? fileSystem.contentsOfDirectory(at: root, includingPropertiesForKeys: []) else {
             return result
         }
 
         for dateDir in dateDirs {
             guard let dirDate = dateFmt.date(from: dateDir.lastPathComponent),
-                  calendar.startOfDay(for: dirDate) >= monthStart
-            else { continue }
-
-            guard let files = try? fileSystem.contentsOfDirectory(at: dateDir, includingPropertiesForKeys: nil) else { continue }
+                  calendar.startOfDay(for: dirDate) >= monthStart,
+                  let files = try? fileSystem.contentsOfDirectory(at: dateDir, includingPropertiesForKeys: []) else { continue }
             for file in files where file.lastPathComponent.hasSuffix(".agent.json") {
                 guard let (sessionID, workingDir) = readSessionWorkingDir(from: file) else { continue }
                 result[sessionID] = workingDir

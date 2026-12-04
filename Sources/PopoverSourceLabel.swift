@@ -7,19 +7,33 @@ struct PopoverSourceLabel: Equatable {
 
     var text: String {
         switch source {
-        case .cli: return "CLI"
-        case .commander: return "Commander"
-        case .desktop: return "Desktop"
-        case .codex: return "Codex"
+        case .cli:
+            "CLI"
+
+        case .commander:
+            "Commander"
+
+        case .desktop:
+            "Desktop"
+
+        case .codex:
+            "Codex"
         }
     }
 
     var color: Color {
         switch source {
-        case .cli: return .blue
-        case .commander: return .secondary
-        case .desktop: return .purple
-        case .codex: return .teal
+        case .cli:
+            .blue
+
+        case .commander:
+            .secondary
+
+        case .desktop:
+            .purple
+
+        case .codex:
+            .teal
         }
     }
 }

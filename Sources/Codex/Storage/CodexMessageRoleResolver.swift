@@ -10,11 +10,13 @@ struct CodexMessageRoleResolver: CodexMessageRoleResolving {
         switch rawRole {
         case "assistant":
             return .assistant
+
         case "developer":
             return .system
+
         default:
-            let containsHookPrompt = textContent.contains {
-                $0.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<hook_prompt")
+            let containsHookPrompt = textContent.contains { text in
+                text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<hook_prompt")
             }
             return containsHookPrompt ? .system : .user
         }

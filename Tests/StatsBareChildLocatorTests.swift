@@ -1,6 +1,6 @@
+@testable import ClaudeUsageBarLib
 import Foundation
 import Testing
-@testable import ClaudeUsageBarLib
 
 /**
  solid-name: StatsBareChildLocatorTests
@@ -10,7 +10,9 @@ import Testing
 @Suite("Stats Bare Child Locator")
 struct StatsBareChildLocatorTests {
     private let directoryProvider: TemporaryDirectoryProviding = IsolatedTemporaryDirectoryProvider()
-    private var sut: DefaultStatsBareChildFileLocator { DefaultStatsBareChildFileLocator() }
+    private var sut: StatsBareChildFileLocating {
+        StatsBareChildFileLocatorFactory().makeLocator()
+    }
 
     @Test("Existing spawned session is indexed by parent")
     func indexesExistingSpawnedSession() throws {

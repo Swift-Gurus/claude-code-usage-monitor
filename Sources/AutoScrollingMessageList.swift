@@ -31,13 +31,18 @@ struct AutoScrollingMessageList: View {
 
     private var content: some View {
         MessageListContent(
-            displayedMessages: displayedMessages, roleLabel: roleLabel, expandThinking: expandThinking,
-            expandTools: expandTools, toolResultLookup: toolResultLookup
+            displayedMessages: displayedMessages,
+            roleLabel: roleLabel,
+            expandThinking: expandThinking,
+            expandTools: expandTools,
+            toolResultLookup: toolResultLookup
         )
     }
 
     private func scrollToBottom(_ proxy: ScrollViewProxy) {
-        guard let last = displayedMessages.last else { return }
+        guard let last = displayedMessages.last else {
+            return
+        }
         withAnimation(.easeOut(duration: 0.2)) {
             proxy.scrollTo(last.id, anchor: .bottom)
         }
@@ -46,7 +51,11 @@ struct AutoScrollingMessageList: View {
 
 #Preview {
     AutoScrollingMessageList(
-        displayedMessages: [], roleLabel: { _ in "" }, expandThinking: false,
-        expandTools: false, toolResultLookup: [:], scrollHeight: 300
+        displayedMessages: [],
+        roleLabel: { _ in "" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:],
+        scrollHeight: 300
     )
 }

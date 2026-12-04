@@ -8,12 +8,14 @@ import Foundation
 struct CodexGenericEventHandler: CodexEventHandling {
     private let contentNormalizer: CodexEventContentNormalizing
 
-    init(contentNormalizer: CodexEventContentNormalizing = CodexEventContentNormalizer()) {
+    init(contentNormalizer: CodexEventContentNormalizing) {
         self.contentNormalizer = contentNormalizer
     }
 
     func handle(_ rollout: CodexTimestampedRollout, state: CodexLogParseState) {
-        guard let text = contentNormalizer.genericEventText(from: rollout.payload) else { return }
+        guard let text = contentNormalizer.genericEventText(from: rollout.payload) else {
+            return
+        }
         state.messages.appendMessage(LogMessage(
             id: "codex-event-\(rollout.offset)",
             role: .system,

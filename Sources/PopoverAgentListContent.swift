@@ -30,10 +30,12 @@ struct PopoverAgentListContent<AccountHeader: View>: View {
         switch item {
         case .divider:
             Divider().padding(.vertical, 4)
-        case .header(let group):
+
+        case let .header(group):
             accountHeader(group)
-        case .agent(let agent):
-            PopoverAgentRowView(agent: agent, colors: colors, onTap: { onSelectAgent(agent) })
+
+        case let .agent(agent):
+            PopoverAgentRowView(agent: agent, colors: colors) { onSelectAgent(agent) }
                 .padding(.leading, 8)
         }
     }

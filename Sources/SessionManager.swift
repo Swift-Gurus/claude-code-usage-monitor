@@ -16,8 +16,10 @@ public final class SessionManager {
     /// Returns the TTYBridge on success, nil on failure.
     @discardableResult
     public func spawn(workingDir: String) -> TTYBridge? {
-        let bridge = TTYBridge(logger: logger)
-        guard bridge.spawn(workingDir: workingDir) else { return nil }
+        let bridge = TTYBridgeFactory().makeBridge(logger: logger)
+        guard bridge.spawn(workingDir: workingDir) else {
+            return nil
+        }
 
         let pid = bridge.childPID
         sessions[pid] = bridge

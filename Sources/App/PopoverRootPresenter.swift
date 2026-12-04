@@ -17,7 +17,9 @@ final class PopoverRootPresenter<Content: View>: NSObject, NSPopoverDelegate {
     }
 
     func toggle(onWillShow: () -> Void) {
-        guard let popover else { return }
+        guard let popover else {
+            return
+        }
         if popover.isShown {
             popover.performClose(nil)
         } else if let anchor {
@@ -26,7 +28,7 @@ final class PopoverRootPresenter<Content: View>: NSObject, NSPopoverDelegate {
         }
     }
 
-    func popoverDidShow(_ notification: Notification) {
+    func popoverDidShow(_: Notification) {
         popover?.contentViewController?.view.window?.makeKey()
     }
 }

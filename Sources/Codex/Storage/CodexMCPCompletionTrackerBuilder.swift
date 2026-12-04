@@ -8,7 +8,7 @@ import Foundation
 struct CodexMCPCompletionTrackerBuilder: CodexMCPCompletionTrackerBuilding {
     private let toolNameResolver: CodexMCPToolNameResolving
 
-    init(toolNameResolver: CodexMCPToolNameResolving = CodexMCPToolNameResolver()) {
+    init(toolNameResolver: CodexMCPToolNameResolving) {
         self.toolNameResolver = toolNameResolver
     }
 

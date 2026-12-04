@@ -21,8 +21,17 @@ struct HookDetailView: View {
 
 #Preview {
     HookDetailView(data: HookToolData(
-        hookEvent: "PostToolUse", hookName: "PostToolUse:Grep", command: "echo hi", toolUseID: "1",
-        durationMs: 120, errorMessage: nil, context: nil, stdout: "done", stderr: nil, exitCode: 0, status: .success
+        hookEvent: "PostToolUse",
+        hookName: "PostToolUse:Grep",
+        command: "echo hi",
+        toolUseID: "1",
+        durationMs: 120,
+        errorMessage: nil,
+        context: nil,
+        stdout: "done",
+        stderr: nil,
+        exitCode: 0,
+        status: .success
     ))
     .padding()
 }

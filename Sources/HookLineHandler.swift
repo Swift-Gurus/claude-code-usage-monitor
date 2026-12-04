@@ -6,7 +6,13 @@ import Foundation
  solid-description: Contract for processing hook-shaped log lines and indicating whether they were successfully handled.
  */
 protocol HookLineHandling {
-    mutating func handle(type: String, raw: [String: Any], timestamp: Date?, result: inout [LogMessage], assistantIdxByToolUseID: ToolUseIndexing) -> Bool
+    mutating func handle(
+        type: String,
+        raw: [String: Any],
+        timestamp: Date?,
+        result: inout [LogMessage],
+        assistantIdxByToolUseID: ToolUseIndexing
+    ) -> Bool
 }
 
 /**
@@ -16,54 +22,47 @@ protocol HookLineHandling {
  */
 struct HookLineHandler: HookLineHandling {
     private let recognizer: HookLineRecognizing
-    private let hookChipBuilder: HookChipBuilding
-    private let hookDataParser: HookDataParsing
+    private let dataBuilder: HookLineDataBuilding
     private let hookCallFactory: HookCallFactoring
     private let stopHookSummaryHandler: StopHookSummaryHandling
     private var hookAttacher: HookAttaching
 
     init(
-        recognizer: HookLineRecognizing = HookLineRecognizer(),
-        hookChipBuilder: HookChipBuilding = HookChipBuilder(),
-        hookDataParser: HookDataParsing = HookDataParser(),
-        hookCallFactory: HookCallFactoring = HookCallFactory(),
-        stopHookSummaryHandler: StopHookSummaryHandling = StopHookSummaryHandler(),
-        hookAttacher: HookAttaching = HookAttacher()
+        recognizer: HookLineRecognizing,
+        dataBuilder: HookLineDataBuilding,
+        hookCallFactory: HookCallFactoring,
+        stopHookSummaryHandler: StopHookSummaryHandling,
+        hookAttacher: HookAttaching
     ) {
         self.recognizer = recognizer
-        self.hookChipBuilder = hookChipBuilder
-        self.hookDataParser = hookDataParser
+        self.dataBuilder = dataBuilder
         self.hookCallFactory = hookCallFactory
         self.stopHookSummaryHandler = stopHookSummaryHandler
         self.hookAttacher = hookAttacher
     }
 
-    mutating func handle(type: String, raw: [String: Any], timestamp: Date?, result: inout [LogMessage], assistantIdxByToolUseID: ToolUseIndexing) -> Bool {
-        guard let kind = recognizer.recognize(type: type, raw: raw) else { return false }
-
-        switch kind {
-        case .progress:
-            let hookData = hookChipBuilder.progressHookData(from: raw)
-            attach(hookData, uuid: raw["uuid"] as? String, into: &result, assistantIdxByToolUseID: assistantIdxByToolUseID, timestamp: timestamp)
-        case .stopHookSummary:
+    mutating func handle(
+        type: String,
+        raw: [String: Any],
+        timestamp: Date?,
+        result: inout [LogMessage],
+        assistantIdxByToolUseID: ToolUseIndexing
+    ) -> Bool {
+        guard let kind = recognizer.recognize(type: type, raw: raw) else {
+            return false
+        }
+        if case .stopHookSummary = kind {
             stopHookSummaryHandler.handle(raw: raw, timestamp: timestamp, result: &result, hookAttacher: &hookAttacher)
-        case .additionalContext:
-            let att = raw["attachment"] as? [String: Any] ?? [:]
-            let hookData = hookChipBuilder.additionalContextHookData(from: att)
-            attach(hookData, uuid: raw["uuid"] as? String, into: &result, assistantIdxByToolUseID: assistantIdxByToolUseID, timestamp: timestamp)
-        case .attachment(let attType, let att):
-            if let hookData = hookDataParser.parse(attType: attType, att: att) {
-                attach(hookData, uuid: raw["uuid"] as? String, into: &result, assistantIdxByToolUseID: assistantIdxByToolUseID, timestamp: timestamp)
-            }
+        } else if let hookData = dataBuilder.hookData(for: kind, raw: raw) {
+            let hookCall = hookCallFactory.make(hookData, uuid: raw["uuid"] as? String, suffix: "")
+            hookAttacher.attach(
+                hookCall,
+                toolUseID: hookData.toolUseID,
+                timestamp: timestamp,
+                into: &result,
+                assistantIdxByToolUseID: assistantIdxByToolUseID
+            )
         }
         return true
-    }
-
-    private mutating func attach(
-        _ hookData: HookToolData, uuid: String?, into result: inout [LogMessage],
-        assistantIdxByToolUseID: ToolUseIndexing, timestamp: Date?
-    ) {
-        let hookCall = hookCallFactory.make(hookData, uuid: uuid, suffix: "")
-        hookAttacher.attach(hookCall, toolUseID: hookData.toolUseID, timestamp: timestamp, into: &result, assistantIdxByToolUseID: assistantIdxByToolUseID)
     }
 }

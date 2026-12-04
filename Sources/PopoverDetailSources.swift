@@ -3,8 +3,11 @@
 struct PopoverDetailSources {
     let stats: PeriodStats
 
-    var items: [(name: String, icon: String, source: SourceStats)] {
-        [("CLI", "terminal", stats.cli), ("Commander", "app.connected.to.app.below.fill", stats.commander)]
-            .filter { $0.source.total.cost > 0 || $0.source.total.linesAdded > 0 }
+    var items: [PopoverNamedSource] {
+        [
+            PopoverNamedSource(name: "CLI", icon: "terminal", source: stats.cli),
+            PopoverNamedSource(name: "Commander", icon: "app.connected.to.app.below.fill", source: stats.commander)
+        ]
+        .filter { $0.source.total.cost > 0 || $0.source.total.linesAdded > 0 }
     }
 }

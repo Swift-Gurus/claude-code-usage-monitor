@@ -1,3 +1,6 @@
+// - Candidate for wrong naming or logic that doesn represent what it says
+// Code smell by passing inout arrays or
+
 /**
  solid-name: MessageBuilding
  solid-category: abstraction
@@ -39,13 +42,15 @@ struct MessageBuilder: MessageBuilding {
             mergedTools.append(tc)
         }
         var merged = LogMessage(
-            id: msgID, role: .assistant,
+            id: msgID,
+            role: .assistant,
             model: logMsg.model ?? prev.model,
             timestamp: logMsg.timestamp ?? prev.timestamp,
             thinking: logMsg.thinking ?? prev.thinking,
             textContent: logMsg.textContent.isEmpty ? prev.textContent : logMsg.textContent,
             toolCalls: mergedTools,
-            toolResultIDs: [], toolResponses: [:],
+            toolResultIDs: [],
+            toolResponses: [:],
             toolResultContents: [:]
         )
         merged.usage = logMsg.usage ?? prev.usage

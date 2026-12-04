@@ -6,15 +6,13 @@ struct PopoverPeriodTableRows: View {
     let onSelect: (String) -> Void
 
     var body: some View {
-        Group {
-            PopoverPeriodTableHeader()
-            dataRows
-        }
+        PopoverPeriodTableHeader()
+        dataRows
     }
 
     private var dataRows: some View {
         ForEach(rows, id: \.label) { row in
-            PopoverPeriodRow(label: row.label, stats: row.stats, onTap: { onSelect(row.label) })
+            PopoverPeriodRow(label: row.label, stats: row.stats) { onSelect(row.label) }
         }
     }
 }
@@ -22,8 +20,7 @@ struct PopoverPeriodTableRows: View {
 #Preview {
     Grid(alignment: .trailing, verticalSpacing: 8) {
         PopoverPeriodTableRows(
-            rows: [("Today", PeriodStats(cost: 4.5, linesAdded: 120, linesRemoved: 30))],
-            onSelect: { _ in }
-        )
+            rows: [("Today", PeriodStats(cost: 4.5, linesAdded: 120, linesRemoved: 30))]
+        ) { _ in }
     }
 }

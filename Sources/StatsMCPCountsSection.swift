@@ -25,5 +25,9 @@ struct StatsMCPCountsSection: View {
 }
 
 #Preview {
-    StatsMCPCountsSection(mcp: MCPCallStats(byServer: ["ide": MCPCallStats.ServerStats(countsByTool: ["getDiagnostics": 2], payloadBytesByTool: ["getDiagnostics": 400])]))
+    let ideStats = MCPCallStats.ServerStats(
+        countsByTool: ["getDiagnostics": 2],
+        payloadBytesByTool: ["getDiagnostics": 400]
+    )
+    StatsMCPCountsSection(mcp: MCPCallStats(byServer: ["ide": ideStats]))
 }

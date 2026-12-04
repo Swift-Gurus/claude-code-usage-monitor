@@ -10,16 +10,4 @@ struct CodexLogParseState {
     let toolCalls: CodexToolCallMessageIndexing & CodexToolCallMessageLocating
     let tokens: CodexTokenUsageStateAccessing
     let mcpCompletions: CodexMCPCompletionTracking
-
-    init(
-        messages: CodexMessageRetaining & CodexMessageReplacing = CodexMessageStore(),
-        toolCalls: CodexToolCallMessageIndexing & CodexToolCallMessageLocating = CodexToolCallMessageIndex(),
-        tokens: CodexTokenUsageStateAccessing = CodexTokenUsageState(),
-        mcpCompletions: CodexMCPCompletionTracking = CodexMCPCompletionTracker(countsByToolName: [:])
-    ) {
-        self.messages = messages
-        self.toolCalls = toolCalls
-        self.tokens = tokens
-        self.mcpCompletions = mcpCompletions
-    }
 }

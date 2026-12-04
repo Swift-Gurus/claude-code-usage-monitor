@@ -13,15 +13,13 @@ struct HookCommandAndErrorSection: View {
         errorIfPresent
     }
 
-    @ViewBuilder
-    private var commandIfPresent: some View {
+    @ViewBuilder private var commandIfPresent: some View {
         if !data.command.isEmpty {
             MonoTextView(text: data.command, color: .secondary, boxed: false)
         }
     }
 
-    @ViewBuilder
-    private var errorIfPresent: some View {
+    @ViewBuilder private var errorIfPresent: some View {
         if let err = data.errorMessage, !err.isEmpty {
             MonoTextView(text: err, color: .red, boxed: false)
         }
@@ -30,7 +28,16 @@ struct HookCommandAndErrorSection: View {
 
 #Preview {
     HookCommandAndErrorSection(data: HookToolData(
-        hookEvent: "PostToolUse", hookName: "Grep", command: "echo hi", toolUseID: "1",
-        durationMs: nil, errorMessage: nil, context: nil, stdout: nil, stderr: nil, exitCode: nil, status: nil
+        hookEvent: "PostToolUse",
+        hookName: "Grep",
+        command: "echo hi",
+        toolUseID: "1",
+        durationMs: nil,
+        errorMessage: nil,
+        context: nil,
+        stdout: nil,
+        stderr: nil,
+        exitCode: nil,
+        status: nil
     ))
 }

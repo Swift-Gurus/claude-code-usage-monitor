@@ -9,8 +9,13 @@ struct PopoverDetailContent: View {
     let onBack: () -> Void
     let onViewStatsPage: () -> Void
 
-    private var navFont: Font { settings.displayMode == .window ? .body : .caption }
-    private var titleFont: Font { settings.displayMode == .window ? .title3 : .headline }
+    private var navFont: Font {
+        settings.displayMode == .window ? .body : .caption
+    }
+
+    private var titleFont: Font {
+        settings.displayMode == .window ? .title3 : .headline
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -21,8 +26,7 @@ struct PopoverDetailContent: View {
         }
     }
 
-    @ViewBuilder
-    private var accountFilterIfNeeded: some View {
+    @ViewBuilder private var accountFilterIfNeeded: some View {
         if settings.accounts.count > 1 {
             PopoverAccountFilterDropdown(accounts: settings.accounts, filterAccountID: $filterAccountID)
         }
@@ -31,7 +35,11 @@ struct PopoverDetailContent: View {
 
 #Preview {
     PopoverDetailContent(
-        label: "Today", stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100),
-        settings: AppSettings(), filterAccountID: .constant(nil), onBack: {}, onViewStatsPage: {}
+        label: "Today",
+        stats: PeriodStats(cost: 12.34, linesAdded: 400, linesRemoved: 100),
+        settings: AppSettings(),
+        filterAccountID: .constant(nil),
+        onBack: {},
+        onViewStatsPage: {}
     )
 }

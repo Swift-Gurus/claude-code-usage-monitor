@@ -1,5 +1,5 @@
-import Foundation
 @testable import ClaudeUsageBarLib
+import Foundation
 
 /**
  solid-name: CodexStatsScenarioRunner
@@ -11,8 +11,8 @@ struct CodexStatsScenarioRunner: CodexStatsScenarioRunning {
     private let parser: LogMessageParsing
 
     init(
-        fixtureProvider: JSONLFixtureProviding = TemporaryJSONLFixtureProvider(),
-        parser: LogMessageParsing = CodexLogParser()
+        fixtureProvider: JSONLFixtureProviding,
+        parser: LogMessageParsing
     ) {
         self.fixtureProvider = fixtureProvider
         self.parser = parser
@@ -20,7 +20,7 @@ struct CodexStatsScenarioRunner: CodexStatsScenarioRunning {
 
     func aggregate(_ content: String) throws -> SessionStats {
         try fixtureProvider.withFixture(content: content) { url in
-            SessionStatsAggregator(messages: parser.parseMessages(at: url)).aggregate()
+            SessionStatsAggregatorFactory().makeAggregator(messages: parser.parseMessages(at: url)).aggregate()
         }
     }
 }

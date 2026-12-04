@@ -18,22 +18,33 @@ struct StatusItemTitleFormatter {
     private var periodStats: PeriodStats {
         if let accountID = settings.statusBarAccountID, let accountStats = usageData.byAccount[accountID] {
             switch settings.statusBarPeriod {
-            case .day: return accountStats.day
-            case .week: return accountStats.week
-            case .month: return accountStats.month
+            case .day:
+                return accountStats.day
+
+            case .week:
+                return accountStats.week
+
+            case .month:
+                return accountStats.month
             }
         }
         switch settings.statusBarPeriod {
-        case .day: return usageData.day
-        case .week: return usageData.week
-        case .month: return usageData.month
+        case .day:
+            return usageData.day
+
+        case .week:
+            return usageData.week
+
+        case .month:
+            return usageData.month
         }
     }
 
     private var accountPrefix: String {
         guard settings.accounts.count > 1,
               let accountID = settings.statusBarAccountID,
-              let account = settings.accounts.first(where: { $0.id == accountID }) else {
+              let account = settings.accounts.first(where: { $0.id == accountID })
+        else {
             return ""
         }
         return "\(account.displayName) "
@@ -42,7 +53,8 @@ struct StatusItemTitleFormatter {
     private func rateLimitTitle(accountID: UUID) -> String? {
         guard let rl = agentTracker.activeAgents
             .first(where: { $0.accountID == accountID && $0.rateLimits?.hasData == true })?.rateLimits,
-            let fiveH = rl.fiveHour?.usedPercentage else {
+            let fiveH = rl.fiveHour?.usedPercentage
+        else {
             return nil
         }
         let weekPct = rl.sevenDay?.usedPercentage.map { String(format: " W:%.0f%%", $0) } ?? ""

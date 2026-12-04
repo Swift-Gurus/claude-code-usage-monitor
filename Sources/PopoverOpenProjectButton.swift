@@ -13,5 +13,5 @@ struct PopoverOpenProjectButton: View {
 }
 
 #Preview {
-    PopoverOpenProjectButton(action: {})
+    PopoverOpenProjectButton {}
 }

@@ -16,7 +16,13 @@ struct PopoverAgentListScrollView<AccountHeader: View>: View {
 
     private var scrollContent: some View {
         ScrollView {
-            PopoverAgentListContainerView(items: items, colors: colors, rowSpacing: rowSpacing, accountHeader: accountHeader, onSelectAgent: onSelectAgent)
+            PopoverAgentListContainerView(
+                items: items,
+                colors: colors,
+                rowSpacing: rowSpacing,
+                accountHeader: accountHeader,
+                onSelectAgent: onSelectAgent
+            )
         }
         .scrollIndicators(.never)
         .frame(height: viewportHeight)

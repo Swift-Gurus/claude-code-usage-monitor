@@ -38,6 +38,6 @@ struct InputFieldView: View {
 }
 
 #Preview {
-    InputFieldView(inputText: .constant(""), canSendInput: true, onSend: {})
+    InputFieldView(inputText: .constant(""), canSendInput: true) {}
         .padding()
 }

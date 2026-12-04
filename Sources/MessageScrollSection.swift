@@ -16,7 +16,7 @@ struct MessageScrollSection: View {
     let scrollHeight: CGFloat?
 
     var body: some View {
-        if isLoading && messages.isEmpty {
+        if isLoading, messages.isEmpty {
             LoadingStateView()
         } else if messages.isEmpty {
             EmptyStateView()
@@ -27,23 +27,38 @@ struct MessageScrollSection: View {
 
     private var scrollList: some View {
         AutoScrollingMessageList(
-            displayedMessages: displayedMessages, roleLabel: roleLabel,
-            expandThinking: expandThinking, expandTools: expandTools,
-            toolResultLookup: toolResultLookup, scrollHeight: scrollHeight
+            displayedMessages: displayedMessages,
+            roleLabel: roleLabel,
+            expandThinking: expandThinking,
+            expandTools: expandTools,
+            toolResultLookup: toolResultLookup,
+            scrollHeight: scrollHeight
         )
     }
 }
 
 #Preview("Loading") {
     MessageScrollSection(
-        isLoading: true, messages: [], displayedMessages: [], roleLabel: { _ in "" },
-        expandThinking: false, expandTools: false, toolResultLookup: [:], scrollHeight: nil
+        isLoading: true,
+        messages: [],
+        displayedMessages: [],
+        roleLabel: { _ in "" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:],
+        scrollHeight: nil
     )
 }
 
 #Preview("Empty") {
     MessageScrollSection(
-        isLoading: false, messages: [], displayedMessages: [], roleLabel: { _ in "" },
-        expandThinking: false, expandTools: false, toolResultLookup: [:], scrollHeight: nil
+        isLoading: false,
+        messages: [],
+        displayedMessages: [],
+        roleLabel: { _ in "" },
+        expandThinking: false,
+        expandTools: false,
+        toolResultLookup: [:],
+        scrollHeight: nil
     )
 }

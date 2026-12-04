@@ -19,7 +19,7 @@ struct MaterialCardModifier: ViewModifier {
 }
 
 extension View {
-    func materialCard(cornerRadius: CGFloat = 12, shadowRadius: CGFloat = 8) -> some View {
+    func materialCard(cornerRadius: CGFloat, shadowRadius: CGFloat) -> some View {
         modifier(MaterialCardModifier(cornerRadius: cornerRadius, shadowRadius: shadowRadius))
     }
 }

@@ -19,9 +19,14 @@ struct MessageContentBubbleView: View {
 
     private var bubbleColor: Color {
         switch msg.role {
-        case .user: return .green.opacity(0.08)
-        case .assistant: return .blue.opacity(0.08)
-        case .system: return .orange.opacity(0.08)
+        case .user:
+            .green.opacity(0.08)
+
+        case .assistant:
+            .blue.opacity(0.08)
+
+        case .system:
+            .orange.opacity(0.08)
         }
     }
 
@@ -36,11 +41,19 @@ struct MessageContentBubbleView: View {
 #Preview {
     MessageContentBubbleView(
         msg: LogMessage(
-            id: "1", role: .assistant, model: nil, timestamp: nil, thinking: nil,
-            textContent: ["Sample response"], toolCalls: [], toolResultIDs: [], toolResponses: [:],
+            id: "1",
+            role: .assistant,
+            model: nil,
+            timestamp: nil,
+            thinking: nil,
+            textContent: ["Sample response"],
+            toolCalls: [],
+            toolResultIDs: [],
+            toolResponses: [:],
             toolResultContents: [:]
         ),
-        expandTools: false, toolResultLookup: [:]
+        expandTools: false,
+        toolResultLookup: [:]
     )
     .padding()
 }

@@ -3,7 +3,8 @@ import Foundation
 /**
  solid-name: SkillToolStateProviding
  solid-category: abstraction
- solid-description: Contract for readable state of a skill tool detail view. Exposes the parsed tool name, arguments, status, and expansion toggle state. Used by SkillToolView to read display data without depending on a concrete ViewModel.
+ solid-description: Contract for readable state of a skill tool detail view. Exposes the parsed tool name, arguments, status, and expansion toggle
+    state. Used by SkillToolView to read display data without depending on a concrete ViewModel.
  */
 protocol SkillToolStateProviding {
     var toolName: String { get }
@@ -15,7 +16,8 @@ protocol SkillToolStateProviding {
 /**
  solid-name: SkillToolActing
  solid-category: abstraction
- solid-description: Contract for actions triggered by the skill tool detail view. Provides a toggle for expand/collapse state. Used by SkillToolView to dispatch user interactions without depending on a concrete ViewModel.
+ solid-description: Contract for actions triggered by the skill tool detail view. Provides a toggle for expand/collapse state. Used by SkillToolView
+    to dispatch user interactions without depending on a concrete ViewModel.
  */
 protocol SkillToolActing {
     func toggleExpanded()
@@ -24,7 +26,8 @@ protocol SkillToolActing {
 /**
  solid-name: SkillToolViewModel
  solid-category: viewmodel
- solid-description: Drives the skill tool detail view by holding parsed skill tool data and expand/collapse state. Conforms to SkillToolStateProviding for readable properties and SkillToolActing for view-triggered methods. Initialized from a SkillToolData value.
+ solid-description: Drives the skill tool detail view by holding parsed skill tool data and expand/collapse state. Conforms to SkillToolStateProviding
+    for readable properties and SkillToolActing for view-triggered methods. Initialized from a SkillToolData value.
  */
 @Observable
 final class SkillToolViewModel: SkillToolStateProviding, SkillToolActing {
@@ -33,11 +36,11 @@ final class SkillToolViewModel: SkillToolStateProviding, SkillToolActing {
     let status: String
     var isExpanded: Bool
 
-    init(data: SkillToolData, expanded: Bool = false) {
-        self.toolName = data.name
-        self.arguments = data.arguments
-        self.status = data.status
-        self.isExpanded = expanded
+    init(data: SkillToolData, expanded: Bool) {
+        toolName = data.name
+        arguments = data.arguments
+        status = data.status
+        isExpanded = expanded
     }
 
     func toggleExpanded() {

@@ -15,7 +15,9 @@ public struct SessionTokenStats: Equatable, Sendable {
     /// input activity at all (never NaN).
     public var cacheHitRate: Double {
         let denom = inputTokens + cacheCreationTokens + cacheReadTokens
-        guard denom > 0 else { return 0 }
+        guard denom > 0 else {
+            return 0
+        }
         return Double(cacheReadTokens) / Double(denom)
     }
 
@@ -38,7 +40,7 @@ public struct SessionTokenStats: Equatable, Sendable {
         cacheReadTokens += usage.cacheReadTokens
     }
 
-    public mutating func merge(_ other: SessionTokenStats) {
+    public mutating func merge(_ other: Self) {
         inputTokens += other.inputTokens
         outputTokens += other.outputTokens
         cacheCreationTokens += other.cacheCreationTokens

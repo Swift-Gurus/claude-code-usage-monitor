@@ -11,9 +11,14 @@ struct PromptView: View {
 
     var body: some View {
         switch tc.data {
-        case .askUserQuestion(let d): AskUserQuestionPromptView(data: d, toolID: tc.id, bridge: bridge)
-        case .exitPlanMode: PlanApprovalPromptView(bridge: bridge)
-        default: PermissionPromptView(tc: tc, bridge: bridge)
+        case let .askUserQuestion(d):
+            AskUserQuestionPromptView(data: d, toolID: tc.id, bridge: bridge)
+
+        case .exitPlanMode:
+            PlanApprovalPromptView(bridge: bridge)
+
+        default:
+            PermissionPromptView(tc: tc, bridge: bridge)
         }
     }
 }

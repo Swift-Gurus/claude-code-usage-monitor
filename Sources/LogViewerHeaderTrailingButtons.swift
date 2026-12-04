@@ -17,9 +17,15 @@ struct LogViewerHeaderTrailingButtons: View {
 
     var body: some View {
         HStack {
-            if hasTasks { taskPanelToggle }
-            if hasStats { statsPanelToggle }
-            if canStop { stopButton }
+            if hasTasks {
+                taskPanelToggle
+            }
+            if hasStats {
+                statsPanelToggle
+            }
+            if canStop {
+                stopButton
+            }
             openFileButton
         }
     }
@@ -29,9 +35,8 @@ struct LogViewerHeaderTrailingButtons: View {
             systemName: showTaskPanel ? "checklist.checked" : "checklist",
             color: showTaskPanel ? .blue : .secondary,
             font: navFont,
-            help: showTaskPanel ? "Hide tasks" : "Show tasks",
-            action: { showTaskPanel.toggle() }
-        )
+            help: showTaskPanel ? "Hide tasks" : "Show tasks"
+        ) { showTaskPanel.toggle() }
     }
 
     private var statsPanelToggle: some View {
@@ -39,9 +44,8 @@ struct LogViewerHeaderTrailingButtons: View {
             systemName: showStatsPanel ? "chart.bar.fill" : "chart.bar",
             color: showStatsPanel ? .blue : .secondary,
             font: navFont,
-            help: showStatsPanel ? "Hide stats" : "Show stats",
-            action: { showStatsPanel.toggle() }
-        )
+            help: showStatsPanel ? "Hide stats" : "Show stats"
+        ) { showStatsPanel.toggle() }
     }
 
     private var stopButton: some View {
@@ -55,9 +59,13 @@ struct LogViewerHeaderTrailingButtons: View {
 
 #Preview {
     LogViewerHeaderTrailingButtons(
-        showTaskPanel: .constant(true), hasTasks: true,
-        showStatsPanel: .constant(false), hasStats: true,
-        canStop: true, navFont: .caption,
-        onStop: {}, onOpenFile: {}
+        showTaskPanel: .constant(true),
+        hasTasks: true,
+        showStatsPanel: .constant(false),
+        hasStats: true,
+        canStop: true,
+        navFont: .caption,
+        onStop: {},
+        onOpenFile: {}
     )
 }

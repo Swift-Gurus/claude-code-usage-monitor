@@ -22,7 +22,6 @@ struct PopoverPeriodTable: View {
     PopoverPeriodTable(
         dayStats: PeriodStats(cost: 4.5, linesAdded: 120, linesRemoved: 30),
         weekStats: PeriodStats(cost: 20, linesAdded: 500, linesRemoved: 100),
-        monthStats: PeriodStats(cost: 80, linesAdded: 2000, linesRemoved: 400),
-        onSelect: { _ in }
-    )
+        monthStats: PeriodStats(cost: 80, linesAdded: 2_000, linesRemoved: 400)
+    ) { _ in }
 }

@@ -34,7 +34,6 @@ public struct ModelPricing {
 
 /// Computes USD cost from token usage and model pricing.
 public enum PriceCalculator {
-
     public static func cost(for usage: TokenUsage, model: ClaudeModel) -> Double {
         let p = model.pricing
         return Double(usage.inputTokens) * p.inputPerMTok / 1_000_000

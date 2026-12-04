@@ -23,8 +23,7 @@ struct PopoverAgentLeadingSection: View {
         Text(agent.displayName).font(.caption).fontWeight(.medium).lineLimit(1)
     }
 
-    @ViewBuilder
-    private var modelTextIfNeeded: some View {
+    @ViewBuilder private var modelTextIfNeeded: some View {
         if !agent.agentName.isEmpty {
             modelText
         }
@@ -38,9 +37,22 @@ struct PopoverAgentLeadingSection: View {
 #Preview {
     PopoverAgentLeadingSection(
         agent: AgentInfo(
-            pid: 1, model: "Sonnet", agentName: "Preview", contextPercent: 40, contextWindow: 200_000,
-            cost: 1.25, linesAdded: 10, linesRemoved: 2, workingDir: "/tmp", sessionID: "s",
-            durationMs: 0, apiDurationMs: 0, updatedAt: 0, cpuUsage: 0, isIdle: false, source: .cli
+            pid: 1,
+            model: "Sonnet",
+            agentName: "Preview",
+            contextPercent: 40,
+            contextWindow: 200_000,
+            cost: 1.25,
+            linesAdded: 10,
+            linesRemoved: 2,
+            workingDir: "/tmp",
+            sessionID: "s",
+            durationMs: 0,
+            apiDurationMs: 0,
+            updatedAt: 0,
+            cpuUsage: 0,
+            isIdle: false,
+            source: .cli
         ),
         idleColor: .gray
     )

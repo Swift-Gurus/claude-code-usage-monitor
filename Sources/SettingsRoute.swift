@@ -4,12 +4,17 @@ import SwiftUI
 struct SettingsRoute: View {
     let settings: AppSettings
     let navigation: PopoverNavigationState
+    let directories: AccountDirectoryTools
 
     var body: some View {
-        SettingsScreenView(settings: settings, onDismiss: navigation.closeSettings)
+        SettingsScreenView(settings: settings, directories: directories, onDismiss: navigation.closeSettings)
     }
 }
 
 #Preview {
-    SettingsRoute(settings: AppSettings(), navigation: PopoverNavigationState())
+    SettingsRoute(
+        settings: AppSettings(),
+        navigation: PopoverNavigationState(),
+        directories: AccountDirectoryToolsFactory().makeTools()
+    )
 }

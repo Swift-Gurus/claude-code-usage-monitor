@@ -4,9 +4,14 @@ struct PopoverAgentSorting {
 
     func sorted(_ agents: [AgentInfo]) -> [AgentInfo] {
         switch sortOrder {
-        case .recentlyUpdated: return agents.sorted { $0.updatedAt > $1.updatedAt }
-        case .cost: return agents.sorted { $0.cost > $1.cost }
-        case .contextUsage: return agents.sorted { $0.contextPercent > $1.contextPercent }
+        case .recentlyUpdated:
+            agents.sorted { $0.updatedAt > $1.updatedAt }
+
+        case .cost:
+            agents.sorted { $0.cost > $1.cost }
+
+        case .contextUsage:
+            agents.sorted { $0.contextPercent > $1.contextPercent }
         }
     }
 }

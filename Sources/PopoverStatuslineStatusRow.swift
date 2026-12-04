@@ -29,8 +29,7 @@ struct PopoverStatuslineStatusRow: View {
             : "\(account.displayName) statusline not configured"
     }
 
-    @ViewBuilder
-    private var installButtonIfNeeded: some View {
+    @ViewBuilder private var installButtonIfNeeded: some View {
         if !isInstalled {
             Spacer()
             installButton
@@ -43,5 +42,5 @@ struct PopoverStatuslineStatusRow: View {
 }
 
 #Preview {
-    PopoverStatuslineStatusRow(account: .default, isInstalled: false, onInstall: {})
+    PopoverStatuslineStatusRow(account: .default, isInstalled: false) {}
 }

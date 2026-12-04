@@ -17,7 +17,8 @@ struct PopoverSourceBreakdown: View {
 
 #Preview {
     PopoverSourceBreakdown(
-        name: "CLI", icon: "terminal",
+        name: "CLI",
+        icon: "terminal",
         source: SourceStats(total: SourceModelStats(cost: 12.3, linesAdded: 400, linesRemoved: 100))
     )
 }

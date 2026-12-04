@@ -13,6 +13,7 @@ struct MainScreenView<VM: PopoverAgentListViewState & PopoverAgentListViewAction
     let onSelectPeriod: (String) -> Void
     let onSelectAgent: (AgentInfo) -> Void
     let onOpenProject: () -> Void
+    let onOpenSessionLog: () -> Void
     let onInstallStatusline: (Account) -> Void
 
     var body: some View {
@@ -21,10 +22,19 @@ struct MainScreenView<VM: PopoverAgentListViewState & PopoverAgentListViewAction
 
     private func mainContent() -> some View {
         PopoverMainView(
-            viewModel: viewModel, settings: settings, filterAccountID: $filterAccountID,
-            statsResolver: statsResolver, rateLimitEvents: rateLimitStore.events, statsCaches: statsCacheStore.caches,
-            colors: colors, onOpenSettings: onOpenSettings, onSelectPeriod: onSelectPeriod, onSelectAgent: onSelectAgent,
-            onOpenProject: onOpenProject, onInstallStatusline: onInstallStatusline
+            viewModel: viewModel,
+            settings: settings,
+            filterAccountID: $filterAccountID,
+            statsResolver: statsResolver,
+            rateLimitEvents: rateLimitStore.events,
+            statsCaches: statsCacheStore.caches,
+            colors: colors,
+            onOpenSettings: onOpenSettings,
+            onSelectPeriod: onSelectPeriod,
+            onSelectAgent: onSelectAgent,
+            onOpenProject: onOpenProject,
+            onOpenSessionLog: onOpenSessionLog,
+            onInstallStatusline: onInstallStatusline
         )
         .task {
             rateLimitStore.reload(accounts: settings.accounts)
@@ -35,12 +45,22 @@ struct MainScreenView<VM: PopoverAgentListViewState & PopoverAgentListViewAction
 
 #Preview {
     MainScreenView(
-        viewModel: PopoverMainViewModel(settings: AppSettings(), agentTracker: AgentTracker(), data: UsageData()),
-        statsResolver: PopoverPeriodStatsResolver(data: UsageData(), filterAccountID: nil),
-        settings: AppSettings(), filterAccountID: .constant(nil),
-        rateLimitStore: RateLimitEventStore(), statsCacheStore: StatsCacheStore(),
+        viewModel: PopoverMainViewModel(
+            settings: AppSettings(),
+            agentTracker: AgentTrackerFactory().makeTracker(),
+            data: UsageDataFactory().makeUsageData()
+        ),
+        statsResolver: PopoverPeriodStatsResolver(data: UsageDataFactory().makeUsageData(), filterAccountID: nil),
+        settings: AppSettings(),
+        filterAccountID: .constant(nil),
+        rateLimitStore: RateLimitEventStoreFactory().makeStore(),
+        statsCacheStore: StatsCacheStore(),
         colors: PopoverColors(colorScheme: .light),
-        onOpenSettings: {}, onSelectPeriod: { _ in }, onSelectAgent: { _ in },
-        onOpenProject: {}, onInstallStatusline: { _ in }
+        onOpenSettings: {},
+        onSelectPeriod: { _ in },
+        onSelectAgent: { _ in },
+        onOpenProject: {},
+        onOpenSessionLog: {},
+        onInstallStatusline: { _ in }
     )
 }

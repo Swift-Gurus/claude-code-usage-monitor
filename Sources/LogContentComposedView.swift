@@ -23,9 +23,12 @@ struct LogContentComposedView<Header: View, TaskPanel: View, MessageScroll: View
 
     private var section: some View {
         LogContentSection(
-            showHeader: showHeader, header: header,
-            showTaskPanel: showTaskPanel, taskPanel: taskPanel,
-            messageScroll: messageScroll, inputFooter: inputFooter
+            showHeader: showHeader,
+            header: header,
+            showTaskPanel: showTaskPanel,
+            taskPanel: taskPanel,
+            messageScroll: messageScroll,
+            inputFooter: inputFooter
         )
     }
 
@@ -36,9 +39,14 @@ struct LogContentComposedView<Header: View, TaskPanel: View, MessageScroll: View
 
 #Preview {
     LogContentComposedView(
-        showHeader: true, header: { Text("Header") },
-        showTaskPanel: false, taskPanel: { EmptyView() },
-        messageScroll: { Text("Messages") }, inputFooter: { EmptyView() },
-        pendingPrompt: nil, bridge: nil, canSendInput: false
+        showHeader: true,
+        header: { Text("Header") },
+        showTaskPanel: false,
+        taskPanel: { EmptyView() },
+        messageScroll: { Text("Messages") },
+        inputFooter: { EmptyView() },
+        pendingPrompt: nil,
+        bridge: nil,
+        canSendInput: false
     )
 }

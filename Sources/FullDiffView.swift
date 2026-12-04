@@ -26,8 +26,7 @@ struct FullDiffView: View {
         }
     }
 
-    @ViewBuilder
-    private var filePathIfPresent: some View {
+    @ViewBuilder private var filePathIfPresent: some View {
         if !filePath.isEmpty {
             FilePathLabel(filePath: filePath)
                 .padding(.bottom, 4)

@@ -10,30 +10,59 @@ struct MainRoute<VM: PopoverAgentListViewState & PopoverAgentListViewActions>: V
     let statsCacheStore: StatsCacheStore
     let colors: PopoverColors
     let projectOpener: ProjectOpening
+    let sessionLogOpener: SessionLogOpening
     let statuslineInstaller: StatuslineInstalling
 
     var body: some View {
         MainScreenView(
-            viewModel: mainViewModel, statsResolver: statsResolver,
-            settings: settings, filterAccountID: Binding(get: { navigation.filterAccountID }, set: { navigation.filterAccountID = $0 }),
-            rateLimitStore: rateLimitStore, statsCacheStore: statsCacheStore, colors: colors,
+            viewModel: mainViewModel,
+            statsResolver: statsResolver,
+            settings: settings,
+            filterAccountID: Binding(get: { navigation.filterAccountID }, set: { navigation.filterAccountID = $0 }),
+            rateLimitStore: rateLimitStore,
+            statsCacheStore: statsCacheStore,
+            colors: colors,
             onOpenSettings: navigation.openSettings,
             onSelectPeriod: { navigation.select(period: $0) },
             onSelectAgent: { navigation.select(agent: $0) },
-            onOpenProject: { if let agent = projectOpener.openProject() { navigation.select(agent: agent) } },
-            onInstallStatusline: { _ = statuslineInstaller.install(claudeDir: $0.claudeDir) }
+            onOpenProject: openProject,
+            onOpenSessionLog: openSessionLog,
+            onInstallStatusline: installStatusline
         )
+    }
+
+    private func installStatusline(for account: Account) {
+        _ = statuslineInstaller.install(claudeDir: account.claudeDir)
+    }
+
+    private func openProject() {
+        if let agent = projectOpener.openProject() {
+            navigation.select(agent: agent)
+        }
+    }
+
+    private func openSessionLog() {
+        if let agent = sessionLogOpener.openSessionLog() {
+            navigation.select(agent: agent)
+        }
     }
 }
 
 #Preview {
     MainRoute(
-        mainViewModel: PopoverMainViewModel(settings: AppSettings(), agentTracker: AgentTracker(), data: UsageData()),
-        statsResolver: PopoverPeriodStatsResolver(data: UsageData(), filterAccountID: nil),
-        settings: AppSettings(), navigation: PopoverNavigationState(),
-        rateLimitStore: RateLimitEventStore(), statsCacheStore: StatsCacheStore(),
+        mainViewModel: PopoverMainViewModel(
+            settings: AppSettings(),
+            agentTracker: AgentTrackerFactory().makeTracker(),
+            data: UsageDataFactory().makeUsageData()
+        ),
+        statsResolver: PopoverPeriodStatsResolver(data: UsageDataFactory().makeUsageData(), filterAccountID: nil),
+        settings: AppSettings(),
+        navigation: PopoverNavigationState(),
+        rateLimitStore: RateLimitEventStoreFactory().makeStore(),
+        statsCacheStore: StatsCacheStore(),
         colors: PopoverColors(colorScheme: .light),
         projectOpener: PopoverProjectOpener(sessionManager: SessionManager()),
-        statuslineInstaller: DefaultStatuslineInstaller()
+        sessionLogOpener: SessionLogAgentBuilderFactory().makeOpener(accounts: []),
+        statuslineInstaller: StatuslineInstallerFactory().makeInstaller()
     )
 }

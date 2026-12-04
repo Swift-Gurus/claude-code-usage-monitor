@@ -11,7 +11,7 @@ struct CodexMCPResultEnvelope: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodexMCPResultEnvelopeCodingKey.self)
-        self.success = try container.decodeIfPresent(CodexMCPResult.self, forKey: .success)
-        self.failure = try container.decodeIfPresent(JSONValue.self, forKey: .failure)
+        success = try container.decodeIfPresent(CodexMCPResult.self, forKey: .success)
+        failure = try container.decodeIfPresent(JSONValue.self, forKey: .failure)
     }
 }

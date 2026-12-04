@@ -12,7 +12,7 @@ struct InputSection: View {
     let onSend: () -> Void
 
     var body: some View {
-        if canSendInput && pendingPrompt == nil {
+        if canSendInput, pendingPrompt == nil {
             VStack(spacing: 0) {
                 Divider()
                 InputFieldView(inputText: $inputText, canSendInput: canSendInput, onSend: onSend)
@@ -22,5 +22,5 @@ struct InputSection: View {
 }
 
 #Preview {
-    InputSection(inputText: .constant(""), canSendInput: true, pendingPrompt: nil, onSend: {})
+    InputSection(inputText: .constant(""), canSendInput: true, pendingPrompt: nil) {}
 }

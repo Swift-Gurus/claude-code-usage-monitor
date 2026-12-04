@@ -15,21 +15,32 @@ struct LogViewerContentLayout<Header: View, SidePanel: View, MessageScroll: View
 
     var body: some View {
         LogViewerContentContainer(
-            showHeader: showHeader, header: header,
-            showTaskPanel: showSidePanel, taskPanel: sidePanel,
-            messageScroll: messageScroll, inputFooter: inputFooter,
-            pendingPrompt: pendingPrompt, bridge: bridge, canSendInput: canSendInput,
+            showHeader: showHeader,
+            header: header,
+            showTaskPanel: showSidePanel,
+            taskPanel: sidePanel,
+            messageScroll: messageScroll,
+            inputFooter: inputFooter,
+            pendingPrompt: pendingPrompt,
+            bridge: bridge,
+            canSendInput: canSendInput,
             onAppearLifecycle: onAppearLifecycle
         )
     }
 }
 
 #Preview {
+    let noOpLifecycle: () async -> Void = { await Task.yield() }
     LogViewerContentLayout(
-        showHeader: true, header: { Text("Header") },
-        showSidePanel: false, sidePanel: { EmptyView() },
-        messageScroll: { Text("Messages") }, inputFooter: { EmptyView() },
-        pendingPrompt: nil, bridge: nil, canSendInput: false,
-        onAppearLifecycle: {}
+        showHeader: true,
+        header: { Text("Header") },
+        showSidePanel: false,
+        sidePanel: { EmptyView() },
+        messageScroll: { Text("Messages") },
+        inputFooter: { EmptyView() },
+        pendingPrompt: nil,
+        bridge: nil,
+        canSendInput: false,
+        onAppearLifecycle: noOpLifecycle
     )
 }

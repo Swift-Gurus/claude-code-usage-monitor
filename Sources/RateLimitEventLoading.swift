@@ -4,9 +4,3 @@ import Foundation
 protocol RateLimitEventLoading: Sendable {
     func lastEvent(claudeDir: String) -> RateLimitEvent?
 }
-
-struct DefaultRateLimitEventLoader: RateLimitEventLoading {
-    func lastEvent(claudeDir: String) -> RateLimitEvent? {
-        RateLimitScanner.lastRateLimitEvent(claudeDir: claudeDir)
-    }
-}

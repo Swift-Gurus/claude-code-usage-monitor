@@ -4,7 +4,9 @@ public struct ReadToolData {
     public let limit: Int?
 
     public var lineRange: String? {
-        guard let limit else { return nil }
+        guard let limit else {
+            return nil
+        }
         let start = offset ?? 0
         return "lines \(start)–\(start + limit)"
     }

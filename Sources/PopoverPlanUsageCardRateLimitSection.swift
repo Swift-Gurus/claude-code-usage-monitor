@@ -13,15 +13,13 @@ struct PopoverPlanUsageCardRateLimitSection: View {
         }
     }
 
-    @ViewBuilder
-    private var bannerIfNeeded: some View {
+    @ViewBuilder private var bannerIfNeeded: some View {
         if let freshRateLimitEvent {
             PopoverRateLimitBanner(event: freshRateLimitEvent)
         }
     }
 
-    @ViewBuilder
-    private var barsIfNeeded: some View {
+    @ViewBuilder private var barsIfNeeded: some View {
         if let liveRateLimits {
             PopoverRateLimitBars(rateLimits: liveRateLimits)
         }

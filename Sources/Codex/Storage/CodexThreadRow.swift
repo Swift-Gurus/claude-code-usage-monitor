@@ -6,14 +6,6 @@ import Foundation
  solid-description: Represents Codex conversation metadata and usage data.
  */
 struct CodexThreadRow: Decodable {
-    let id: String
-    let title: String
-    let cwd: String
-    let updatedAt: Double
-    let createdAt: Double
-    let model: String
-    let tokensUsed: Int
-
     private enum CodingKeys: String, CodingKey {
         case id
         case title
@@ -23,4 +15,12 @@ struct CodexThreadRow: Decodable {
         case model
         case tokensUsed = "tokens_used"
     }
+
+    let id: String
+    let title: String
+    let cwd: String
+    let updatedAt: Double
+    let createdAt: Double
+    let model: String
+    let tokensUsed: Int
 }

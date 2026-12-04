@@ -24,5 +24,5 @@ struct IconButton: View {
 }
 
 #Preview {
-    IconButton(systemName: "stop.circle.fill", color: .red, font: .caption, help: "Stop", action: {})
+    IconButton(systemName: "stop.circle.fill", color: .red, font: .caption, help: "Stop") {}
 }

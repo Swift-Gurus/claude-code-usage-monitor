@@ -8,11 +8,13 @@ import Foundation
 struct CodexTextContentResolver: CodexTextContentResolving {
     func text(from content: CodexTextContent?) -> String? {
         switch content {
-        case .text(let value):
+        case let .text(value):
             return value
-        case .blocks(let blocks):
+
+        case let .blocks(blocks):
             let values = blocks.compactMap(\.text).filter { !$0.isEmpty }
             return values.isEmpty ? nil : values.joined(separator: "\n")
+
         case nil:
             return nil
         }

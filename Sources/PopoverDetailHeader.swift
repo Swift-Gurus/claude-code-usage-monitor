@@ -21,5 +21,5 @@ struct PopoverDetailHeader: View {
 }
 
 #Preview {
-    PopoverDetailHeader(label: "Today", navFont: .caption, titleFont: .headline, onBack: {})
+    PopoverDetailHeader(label: "Today", navFont: .caption, titleFont: .headline) {}
 }

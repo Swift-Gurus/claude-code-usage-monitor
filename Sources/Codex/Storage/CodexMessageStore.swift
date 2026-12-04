@@ -17,12 +17,16 @@ final class CodexMessageStore: CodexMessageRetaining, CodexMessageReplacing {
     }
 
     func message(at index: Int) -> LogMessage? {
-        guard messages.indices.contains(index) else { return nil }
+        guard messages.indices.contains(index) else {
+            return nil
+        }
         return messages[index]
     }
 
     func replaceMessage(_ message: LogMessage, at index: Int) {
-        guard messages.indices.contains(index) else { return }
+        guard messages.indices.contains(index) else {
+            return
+        }
         messages[index] = message
     }
 }

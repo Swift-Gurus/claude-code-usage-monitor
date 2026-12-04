@@ -15,7 +15,7 @@ protocol HookCallFactoring {
  solid-description: Wraps hook tracking data in a tool call representation.
  */
 struct HookCallFactory: HookCallFactoring {
-    func make(_ hookData: HookToolData, uuid: String?, suffix: String = "") -> LogToolCall {
+    func make(_ hookData: HookToolData, uuid: String?, suffix: String) -> LogToolCall {
         LogToolCall(id: "hook-\(uuid ?? UUID().uuidString)\(suffix)", name: "Hook", data: .hook(hookData))
     }
 }
